@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ton avis compte : Echoes of the Atrium et Nature Rush</title>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Donne ton avis sur Echoes of the Atrium et Nature Rush">
+<meta property="og:description" content="Quelques questions rapides pour améliorer les deux jeux.">
+<link rel="canonical" href="https://newges.github.io/avis.html">
+<meta property="og:url" content="https://newges.github.io/avis.html">
+<meta property="og:image" content="https://newges.github.io/images/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root {
+    --fond: #0f1215; --carte: #171b20; --bord: #2a3038; --texte: #e8e6e1; --doux: #9aa3ad;
+    --accent: #6fd3c4; --accent2: #f0b45a; --erreur: #ff8a7a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font: 16px/1.55 "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 1.9rem; margin: 0 0 6px; letter-spacing: .01em; }
+  .intro { color: var(--doux); margin: 0 0 26px; }
+  fieldset { border: 1px solid var(--bord); border-radius: 14px; background: var(--carte); padding: 18px 20px 8px; margin: 0 0 18px; }
+  legend { padding: 0 8px; font-weight: 600; color: var(--accent); }
+  label.q { display: block; font-weight: 600; margin: 10px 0 6px; }
+  .aide { color: var(--doux); font-size: .9rem; font-weight: 400; }
+  input[type=text], select, textarea {
+    width: 100%; background: #0c0f12; color: var(--texte); border: 1px solid var(--bord); border-radius: 10px; padding: 10px 12px; font: inherit;
+  }
+  textarea { min-height: 88px; resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .choix { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+  .choix label { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--bord); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+  .choix input { accent-color: var(--accent); }
+  .note { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; margin: 2px 0 12px; }
+  .note label { text-align: center; border: 1px solid var(--bord); border-radius: 8px; padding: 6px 0; cursor: pointer; }
+  .note input { display: none; }
+  .note input:checked + span { color: #0f1215; }
+  .note label:has(input:checked) { background: var(--accent); border-color: var(--accent); color: #0f1215; font-weight: 700; }
+  .seul { display: none; }
+  .seul.visible { display: block; }
+  .boutons { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 12px 18px; cursor: pointer; }
+  .principal { background: var(--accent); color: #0f1215; }
+  .second { background: transparent; color: var(--texte); border: 1px solid var(--bord); }
+  #message { margin-top: 14px; min-height: 1.4em; color: var(--accent2); }
+  #message.erreur { color: var(--erreur); }
+  footer { color: var(--doux); font-size: .85rem; margin-top: 30px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html" style="color:var(--accent)">Retour au portfolio</a></p>
+  <h1>Ton avis compte</h1>
+  <p class="intro">Merci de tester mes jeux ! Réponds à ce que tu veux : rien n'est obligatoire sauf le nom du jeu.
+  À la fin, clique sur <b>Envoyer sur WhatsApp</b> : le message est déjà écrit, il ne te reste qu'à appuyer sur Envoyer.
+  Tant que tu n'as pas appuyé, rien ne part.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>Toi et ton appareil</legend>
+      <label class="q" for="pseudo">Prénom ou pseudo <span class="aide">(facultatif)</span></label>
+      <input type="text" id="pseudo" name="Prénom ou pseudo" autocomplete="nickname">
+
+      <label class="q">Quel jeu as-tu testé ?</label>
+      <div class="choix" id="jeux">
+        <label><input type="radio" name="Jeu" value="Echoes of the Atrium" required> Echoes of the Atrium</label>
+        <label><input type="radio" name="Jeu" value="Nature Rush : Arena Escape"> Nature Rush : Arena Escape</label>
+      </div>
+
+      <label class="q">Sur quel appareil ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Appareil" value="PC Windows"> PC Windows</label>
+        <label><input type="radio" name="Appareil" value="Téléphone Android"> Téléphone Android</label>
+        <label><input type="radio" name="Appareil" value="Tablette Android"> Tablette Android</label>
+        <label><input type="radio" name="Appareil" value="iPhone ou iPad"> iPhone ou iPad</label>
+      </div>
+      <label class="q" for="modele">Modèle exact <span class="aide">(ex. : Samsung Galaxy A54, PC portable avec RTX 3050…)</span></label>
+      <input type="text" id="modele" name="Modèle">
+
+      <label class="q">Combien de temps as-tu joué ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Temps de jeu" value="Moins de 15 min"> Moins de 15 min</label>
+        <label><input type="radio" name="Temps de jeu" value="15 à 45 min"> 15 à 45 min</label>
+        <label><input type="radio" name="Temps de jeu" value="45 min à 2 h"> 45 min à 2 h</label>
+        <label><input type="radio" name="Temps de jeu" value="Plus de 2 h"> Plus de 2 h</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Tes notes (de 1 à 10)</legend>
+      <div id="notes"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Ton ressenti</legend>
+      <label class="q">La difficulté</label>
+      <div class="choix">
+        <label><input type="radio" name="Difficulté" value="Trop facile"> Trop facile</label>
+        <label><input type="radio" name="Difficulté" value="Juste bien"> Juste bien</label>
+        <label><input type="radio" name="Difficulté" value="Un peu dur"> Un peu dur</label>
+        <label><input type="radio" name="Difficulté" value="Beaucoup trop dur"> Beaucoup trop dur</label>
+      </div>
+      <label class="q">La fluidité</label>
+      <div class="choix">
+        <label><input type="radio" name="Fluidité" value="Toujours fluide"> Toujours fluide</label>
+        <label><input type="radio" name="Fluidité" value="Quelques ralentissements"> Quelques ralentissements</label>
+        <label><input type="radio" name="Fluidité" value="Souvent saccadé"> Souvent saccadé</label>
+        <label><input type="radio" name="Fluidité" value="Le jeu a planté"> Le jeu a planté</label>
+      </div>
+      <label class="q" for="prefere">Ce que tu as préféré</label>
+      <textarea id="prefere" name="Ce que j'ai préféré"></textarea>
+      <label class="q" for="frustre">Ce qui t'a ennuyé ou frustré</label>
+      <textarea id="frustre" name="Ce qui m'a ennuyé ou frustré"></textarea>
+      <label class="q" for="bloque">Où as-tu été bloqué ou perdu ? <span class="aide">(niveau, endroit, objectif)</span></label>
+      <textarea id="bloque" name="Où j'ai été bloqué"></textarea>
+    </fieldset>
+
+    <fieldset class="seul" data-jeu="Echoes of the Atrium">
+      <legend>Spécial Echoes of the Atrium</legend>
+      <label class="q">Jusqu'où es-tu allé ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Echoes : progression" value="Niveau 1"> Niveau 1</label>
+        <label><input type="radio" name="Echoes : progression" value="Niveau 2"> Niveau 2</label>
+        <label><input type="radio" name="Echoes : progression" value="Niveau 3"> Niveau 3</label>
+        <label><input type="radio" name="Echoes : progression" value="Une fin vue"> J'ai vu une fin</label>
+      </div>
+      <label class="q">Le jeu t'a-t-il fait peur ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Echoes : peur" value="Pas du tout"> Pas du tout</label>
+        <label><input type="radio" name="Echoes : peur" value="Un peu"> Un peu</label>
+        <label><input type="radio" name="Echoes : peur" value="Oui, vraiment"> Oui, vraiment</label>
+      </div>
+      <label class="q" for="ea_histoire">As-tu compris l'histoire d'Élise et de l'Institut ?</label>
+      <textarea id="ea_histoire" name="Echoes : histoire comprise ?"></textarea>
+    </fieldset>
+
+    <fieldset class="seul" data-jeu="Nature Rush : Arena Escape">
+      <legend>Spécial Nature Rush</legend>
+      <label class="q">Jusqu'où es-tu allé ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Nature Rush : progression" value="Niveau 1"> Niveau 1</label>
+        <label><input type="radio" name="Nature Rush : progression" value="Niveau 2"> Niveau 2</label>
+        <label><input type="radio" name="Nature Rush : progression" value="Niveau 3"> Niveau 3</label>
+        <label><input type="radio" name="Nature Rush : progression" value="Tout fini"> Tout fini</label>
+      </div>
+      <label class="q">Le gardien était…</label>
+      <div class="choix">
+        <label><input type="radio" name="Nature Rush : gardien" value="Trop lent"> Trop lent</label>
+        <label><input type="radio" name="Nature Rush : gardien" value="Bien dosé"> Bien dosé</label>
+        <label><input type="radio" name="Nature Rush : gardien" value="Trop rapide"> Trop rapide</label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Bugs et idées</legend>
+      <label class="q" for="bugs">Bugs rencontrés <span class="aide">(ce qui s'est passé, où, et comment le refaire si possible)</span></label>
+      <textarea id="bugs" name="Bugs"></textarea>
+      <label class="q" for="idees">Tes idées pour améliorer le jeu</label>
+      <textarea id="idees" name="Idées"></textarea>
+      <label class="q">Tu le conseillerais à un ami ? <span class="aide">(0 = jamais, 10 = sans hésiter)</span></label>
+      <div class="note" id="reco"></div>
+      <label class="q">Combien paierais-tu pour la version complète ?</label>
+      <div class="choix">
+        <label><input type="radio" name="Prix acceptable" value="Gratuit seulement"> Gratuit seulement</label>
+        <label><input type="radio" name="Prix acceptable" value="1 à 3 €"> 1 à 3 €</label>
+        <label><input type="radio" name="Prix acceptable" value="4 à 10 €"> 4 à 10 €</label>
+        <label><input type="radio" name="Prix acceptable" value="Plus de 10 €"> Plus de 10 €</label>
+      </div>
+    </fieldset>
+
+    <div class="boutons">
+      <button type="button" class="principal" id="whatsapp">Envoyer sur WhatsApp</button>
+      <button type="button" class="second" id="enregistrer">Enregistrer mes réponses</button>
+      <button type="button" class="second" id="copier">Copier le texte</button>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+  </form>
+  <footer>Echoes of the Atrium et Nature Rush : Arena Escape · fait par Gesteph Mputu · merci pour ton aide !</footer>
+</main>
+<script>
+  const notes = [
+    ['Note générale', 'note_generale'], ['Plaisir de jeu', 'plaisir'], ['Commandes (facilité)', 'commandes'],
+    ['Graphismes', 'graphismes'], ['Sons et musique', 'sons'], ['Ambiance et histoire', 'ambiance']
+  ];
+  function echelle(conteneur, nom, de, a) {
+    const div = document.createElement('div');
+    div.className = 'note';
+    div.style.gridTemplateColumns = 'repeat(' + (a - de + 1) + ', 1fr)';
+    for (let v = de; v <= a; v++) {
+      const l = document.createElement('label');
+      l.innerHTML = '<input type="radio" name="' + nom + '" value="' + v + '"><span>' + v + '</span>';
+      div.appendChild(l);
+    }
+    conteneur.replaceWith(div);
+  }
+  const zone = document.getElementById('notes');
+  for (const [titre] of notes) {
+    const l = document.createElement('label');
+    l.className = 'q';
+    l.textContent = titre;
+    zone.appendChild(l);
+    const tmp = document.createElement('div');
+    zone.appendChild(tmp);
+    echelle(tmp, titre, 1, 10);
+  }
+  echelle(document.getElementById('reco'), 'Conseillerais à un ami (0-10)', 0, 10);
+
+  const form = document.getElementById('f');
+  function majJeu() {
+    const jeu = (form.querySelector('input[name="Jeu"]:checked') || {}).value;
+    document.querySelectorAll('.seul').forEach(fs => fs.classList.toggle('visible', fs.dataset.jeu === jeu));
+  }
+  form.addEventListener('change', majJeu);
+
+  function texte() {
+    const jeu = (form.querySelector('input[name="Jeu"]:checked') || {}).value;
+    if (!jeu) return null;
+    const lignes = ['AVIS DE TEST', 'Date : ' + new Date().toLocaleString('fr-FR'), ''];
+    const vus = new Set();
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      const nom = el.name;
+      if (!nom || vus.has(nom)) return;
+      const fs = el.closest('.seul');
+      if (fs && !fs.classList.contains('visible')) return;
+      let val = '';
+      if (el.type === 'radio') {
+        vus.add(nom);
+        const c = form.querySelector('input[name="' + CSS.escape(nom) + '"]:checked');
+        val = c ? c.value : '';
+      } else {
+        val = el.value.trim();
+      }
+      if (val) lignes.push(nom + ' : ' + val.replace(/\n/g, '\n    '));
+    });
+    return { jeu, texte: lignes.join('\n') + '\n' };
+  }
+  const msg = document.getElementById('message');
+  function dire(t, erreur) { msg.textContent = t; msg.className = erreur ? 'erreur' : ''; }
+
+  document.getElementById('enregistrer').addEventListener('click', () => {
+    const r = texte();
+    if (!r) { dire('Choisis d\'abord le jeu que tu as testé (en haut du formulaire).', true); return; }
+    const pseudo = (document.getElementById('pseudo').value.trim() || 'testeur').replace(/[^\p{L}\p{N}_-]+/gu, '_');
+    const court = r.jeu.startsWith('Echoes') ? 'Echoes' : 'NatureRush';
+    const blob = new Blob(['\ufeff' + r.texte], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Avis_' + court + '_' + pseudo + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    dire('Fichier enregistré (dossier Téléchargements). Envoie-le-moi par message ou par e-mail. Merci !');
+  });
+  document.getElementById('whatsapp').addEventListener('click', async () => {
+    const r = texte();
+    if (!r) { dire('Choisis d\'abord le jeu que tu as testé (en haut du formulaire).', true); return; }
+    let t = r.texte;
+    // un lien trop long est coupe par certains telephones : on copie le texte et on ouvre la conversation
+    if (encodeURIComponent(t).length > 3500) {
+      try { await navigator.clipboard.writeText(t); t = 'Voici mon avis sur ' + r.jeu + ' (je colle le texte juste après) :'; dire('Ton avis est long : il est copié. Colle-le dans la conversation WhatsApp qui s\'ouvre.'); }
+      catch (e) { dire('Ton avis est long : utilise « Enregistrer mes réponses », puis envoie-moi le fichier.', true); return; }
+    }
+    window.open('https://wa.me/243822717275?text=' + encodeURIComponent(t), '_blank', 'noopener');
+  });
+  document.getElementById('copier').addEventListener('click', async () => {
+    const r = texte();
+    if (!r) { dire('Choisis d\'abord le jeu que tu as testé (en haut du formulaire).', true); return; }
+    try { await navigator.clipboard.writeText(r.texte); dire('Texte copié : colle-le dans un message ou un e-mail. Merci !'); }
+    catch (e) { dire('La copie automatique est bloquée sur cet appareil : utilise plutôt « Enregistrer mes réponses ».', true); }
+  });
+</script>
+</body>
+</html>
