@@ -81,6 +81,11 @@
         }
       }
     }
+    // La barre de Google est posée par-dessus la page et la pousse vers le bas : ce qui reste collé en haut de l'écran descend d'autant (--google)
+    function decaler() { document.documentElement.style.setProperty('--google', document.body.style.marginTop || '0px'); }
+    decaler();
+    new MutationObserver(decaler).observe(document.body, { attributes: true, attributeFilter: ['style'] });
+
     [].forEach.call(document.querySelectorAll('a[href]'), function (a) { if (!a.dataset.l) reparer(a); });
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href]');
@@ -122,7 +127,7 @@
       return r;
     }
     function changer(t, texte) { if (t && t.data !== texte) t.data = texte; }
-    function serrer(texte) { return texte.replace(/ +([,.;:!?)\]])(?=[\s,.;:!?)\]]|$)/g, '$1'); }
+    function serrer(texte) { return texte.replace(/[ \u00a0\u202f]+([,.;:!?)\]])(?=[\s,.;:!?)\]]|$)/g, '$1'); }
     function simple(texte) { return texte.replace(/[\s\u200b]+/g, ' ').trim(); }
     // combien de fois le mot est dans le texte ; un mot court (F, NR, .h) doit y être seul, pas au milieu d'un autre
     function fois(texte, mot) {

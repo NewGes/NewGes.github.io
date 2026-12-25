@@ -285,6 +285,10 @@
   /* dans les autres langues, « À lire en ligne » devient une phrase plus longue : elle passe a la ligne au lieu d'elargir la page */
   html:not([lang="fr"]) .liste-liens a, html:not([lang="fr"]) .lien-attente { flex-wrap: wrap; gap: 2px 16px; }
   html:not([lang="fr"]) .lien-type { white-space: normal; }
+  /* page traduite par Google : sa barre occupe le haut de l'ecran (--google, donne par langues.js) */
+  .entete { top: auto; }
+  html { scroll-padding-top: var(--google, 0px); }
+  .affiche { top: calc(32px + var(--google, 0px)); }
   .cafe-somme small { display: block; margin-top: 8px; color: var(--brume-douce); font: 400 1rem/1.3 var(--sans); }
 </style>
 <link rel="alternate" hreflang="fr" href="https://newges.github.io/">
