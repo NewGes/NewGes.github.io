@@ -104,20 +104,42 @@
   // ---------- Page traduite (par Google, ou par Chrome) : les noms des jeux et le code gardent leur forme exacte, écrite dans data-o
   function garderNoms() {
     var attente = 0;
+    // Google coupe les phrases à chaque <code> : sur ses pages, le code écrit dans une phrase devient un simple mot
+    if (chezGoogle) [].forEach.call(document.querySelectorAll('code:not([translate]), kbd:not([translate])'), function (e) {
+      if (e.closest('pre')) return;
+      var mot = document.createElement('span');
+      mot.className = 'mot-' + e.localName;
+      if (e.dataset.o) mot.dataset.o = e.dataset.o;
+      while (e.firstChild) mot.appendChild(e.firstChild);
+      e.replaceWith(mot);
+    });
     [].forEach.call(document.querySelectorAll('[data-o]'), function (e, i) { e.dataset.n = i; });
-    function ecrire(e, texte) {
-      var t, m = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-      while ((t = m.nextNode())) { t.data = texte; texte = ''; }
-      e.setAttribute('translate', 'no');
+
+    function textes(e) {
+      var t, r = [], m = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      if (e.nodeType === 3) return [e];
+      while ((t = m.nextNode())) r.push(t);
+      return r;
     }
+    function changer(t, texte) { if (t && t.data !== texte) t.data = texte; }
     function verifier() {
       var groupes = {};
       attente = 0;
       // un même nom peut être coupé en deux morceaux par la traduction : ils portent le même numéro
       [].forEach.call(document.querySelectorAll('[data-n]'), function (e) { (groupes[e.dataset.n] = groupes[e.dataset.n] || []).push(e); });
       Object.keys(groupes).forEach(function (n) {
-        var g = groupes[n], o = g[0].dataset.o, t = g.map(function (e) { return e.textContent; }).join('');
-        if (t.trim() && t.indexOf(o) < 0) g.forEach(function (e, i) { ecrire(e, i ? '' : o); });
+        var g = groupes[n], o = g[0].dataset.o, t = g.map(function (e) { return e.textContent; }).join('').trim();
+        if (!t || (o.length < 4 ? t === o : t.indexOf(o) >= 0)) return;
+        g.forEach(function (e, i) {
+          textes(e).forEach(function (x, j) { changer(x, i || j ? '' : o); });
+          e.setAttribute('translate', 'no');
+        });
+      });
+      // Google ajoute une espace entre un mot mis en valeur et la ponctuation qui le touche
+      [].forEach.call(document.querySelectorAll('p b, p strong, p em, p a, p span, li b, li strong, li em, li a, li span, td b, td strong, td span'), function (e) {
+        var apres = e.nextSibling && textes(e.nextSibling)[0], avant = e.previousSibling && textes(e.previousSibling).pop();
+        if (apres) changer(apres, apres.data.replace(/^\s+(?=[,.;:!?)\]»”…])/, ''));
+        if (avant) changer(avant, avant.data.replace(/([(\[«“¿¡])\s+$/, '$1'));
       });
     }
     new MutationObserver(function () {

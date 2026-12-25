@@ -18,8 +18,8 @@ p { margin: 0 0 1.05em; }
 ul, ol { margin: 0 0 1.15em; padding-left: 1.35em; }
 li { margin: 0 0 .4em; }
 strong { color: var(--titre); }
-code { padding: .08em .32em; border-radius: 4px; background: var(--code); color: var(--code-encre); font: .88em var(--mono); }
-kbd { padding: .06em .42em; border: 1px solid #a9b6b1; border-bottom-width: 3px; border-radius: 5px; background: #fff; color: #1c2427; font: 700 .84em var(--sans); white-space: nowrap; }
+code, .mot-code { padding: .08em .32em; border-radius: 4px; background: var(--code); color: var(--code-encre); font: .88em var(--mono); }
+kbd, .mot-kbd { padding: .06em .42em; border: 1px solid #a9b6b1; border-bottom-width: 3px; border-radius: 5px; background: #fff; color: #1c2427; font: 700 .84em var(--sans); white-space: nowrap; }
 .evitement { position: absolute; left: -999px; }
 .evitement:focus { left: 12px; top: 10px; z-index: 30; padding: 10px 14px; background: #fff; color: #000; }
 
@@ -114,7 +114,7 @@ kbd { padding: .06em .42em; border: 1px solid #a9b6b1; border-bottom-width: 3px;
 .box-code, .box-resume { --bc: #1e5634; --bf: #edf4e9; --bt: #1e5634; }
 .jouer { --bf: #111b1f; --bt: #ffad42; color: #e8e2d6; }
 .jouer strong { color: #ffd08a; }
-.jouer code { background: #22323a; color: #9fe0d8; }
+.jouer code, .jouer .mot-code { background: #22323a; color: #9fe0d8; }
 .jouer a { color: #9fe0d8; }
 .renvoi { margin-top: 10px; font-size: .95rem; }
 
@@ -126,7 +126,7 @@ kbd { padding: .06em .42em; border: 1px solid #a9b6b1; border-bottom-width: 3px;
 .nr .code pre { background: #f7f9f4; color: #24292e; }
 .nr .ctitle { background: #24292e; color: #e8f0e4; }
 .code-note { padding: 10px 16px 12px; background: #16232a; color: #cfd8da; font-size: .93rem; line-height: 1.5; }
-.code-note code { background: #22323a; color: #9fe0d8; }
+.code-note code, .code-note .mot-code { background: #22323a; color: #9fe0d8; }
 
 /* ---------- Tableaux ---------- */
 .tableau { margin-top: 1.5em; margin-bottom: 1.7em; overflow-x: auto; }
