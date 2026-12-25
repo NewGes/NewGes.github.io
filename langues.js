@@ -122,24 +122,37 @@
       return r;
     }
     function changer(t, texte) { if (t && t.data !== texte) t.data = texte; }
+    function serrer(texte) { return texte.replace(/ +([,.;:!?)\]])(?=[\s,.;:!?)\]]|$)/g, '$1'); }
+    function simple(texte) { return texte.replace(/[\s\u200b]+/g, ' ').trim(); }
+    // combien de fois le mot est dans le texte ; un mot court (F, NR, .h) doit y être seul, pas au milieu d'un autre
+    function fois(texte, mot) {
+      var m = mot.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      return (texte.match(new RegExp(mot.length < 4 ? '(?:^|[^\\wÀ-ÿ])' + m + '(?![\\wÀ-ÿ])' : m, 'g')) || []).length;
+    }
     function verifier() {
       var groupes = {};
       attente = 0;
       // un même nom peut être coupé en deux morceaux par la traduction : ils portent le même numéro
       [].forEach.call(document.querySelectorAll('[data-n]'), function (e) { (groupes[e.dataset.n] = groupes[e.dataset.n] || []).push(e); });
       Object.keys(groupes).forEach(function (n) {
-        var g = groupes[n], o = g[0].dataset.o, t = g.map(function (e) { return e.textContent; }).join('').trim();
-        if (!t || (o.length < 4 ? t === o : t.indexOf(o) >= 0)) return;
+        var g = groupes[n], o = g[0].dataset.o, t = simple(g.map(function (e) { return e.textContent; }).join(''));
+        if (!t || !/\w/.test(o) || fois(t, o)) return;
+        // le mot est ailleurs dans la phrase, ou un bout de phrase a été rangé avec lui : on n'y touche pas, on perdrait des mots
+        var bloc = g[0].closest('p, li, td, th, h1, h2, h3, h4, figcaption, div') || g[0].parentNode, pareils = {};
+        [].forEach.call(bloc.querySelectorAll('[data-n]'), function (e) { if (e.dataset.o === o) pareils[e.dataset.n] = 1; });
+        if (fois(simple(bloc.textContent), o) >= Object.keys(pareils).length || t.length > o.length * 1.5 + 6) return;
+        var juste = /[^\s!-\/:-@[-`{-~]/.test(t) ? o : o + t;
         g.forEach(function (e, i) {
-          textes(e).forEach(function (x, j) { changer(x, i || j ? '' : o); });
+          textes(e).forEach(function (x, j) { changer(x, i || j ? '' : juste); });
           e.setAttribute('translate', 'no');
         });
       });
-      // Google ajoute une espace entre un mot mis en valeur et la ponctuation qui le touche
+      // Google ajoute des espaces entre un mot mis en valeur et la ponctuation
       [].forEach.call(document.querySelectorAll('p b, p strong, p em, p a, p span, li b, li strong, li em, li a, li span, td b, td strong, td span'), function (e) {
         var apres = e.nextSibling && textes(e.nextSibling)[0], avant = e.previousSibling && textes(e.previousSibling).pop();
-        if (apres) changer(apres, apres.data.replace(/^\s+(?=[,.;:!?)\]»”…])/, ''));
-        if (avant) changer(avant, avant.data.replace(/([(\[«“¿¡])\s+$/, '$1'));
+        if (apres) changer(apres, serrer(apres.data.replace(/^\s+(?=[,.;:!?)\]»”…]|"(?:[\s,.;:!?)]|$))/, '')));
+        if (avant) changer(avant, serrer(avant.data.replace(/([(\[«“„¿¡]|(?:^|\s)")\s+$/, '$1')));
+        textes(e).forEach(function (t) { changer(t, serrer(t.data)); });
       });
     }
     new MutationObserver(function () {
