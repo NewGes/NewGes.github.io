@@ -55,6 +55,7 @@
   }
 
   if (chezGoogle) pageDeGoogle(); else proposer();
+  garderNoms();
 
   // Un appareil qui n'est pas compté (?moi, voir compteur.js) ne l'est pas non plus chez Google
   document.addEventListener('click', function (e) {
@@ -98,6 +99,30 @@
     }
     menu.querySelector('summary span').textContent = nom;
     menu.querySelector('summary').setAttribute('aria-label', nom);
+  }
+
+  // ---------- Page traduite (par Google, ou par Chrome) : les noms des jeux et le code gardent leur forme exacte, écrite dans data-o
+  function garderNoms() {
+    var attente = 0;
+    [].forEach.call(document.querySelectorAll('[data-o]'), function (e, i) { e.dataset.n = i; });
+    function ecrire(e, texte) {
+      var t, m = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while ((t = m.nextNode())) { t.data = texte; texte = ''; }
+      e.setAttribute('translate', 'no');
+    }
+    function verifier() {
+      var groupes = {};
+      attente = 0;
+      // un même nom peut être coupé en deux morceaux par la traduction : ils portent le même numéro
+      [].forEach.call(document.querySelectorAll('[data-n]'), function (e) { (groupes[e.dataset.n] = groupes[e.dataset.n] || []).push(e); });
+      Object.keys(groupes).forEach(function (n) {
+        var g = groupes[n], o = g[0].dataset.o, t = g.map(function (e) { return e.textContent; }).join('');
+        if (t.trim() && t.indexOf(o) < 0) g.forEach(function (e, i) { ecrire(e, i ? '' : o); });
+      });
+    }
+    new MutationObserver(function () {
+      if (!attente && /\btranslated-/.test(document.documentElement.className)) attente = setTimeout(verifier, 200);
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], childList: true, characterData: true, subtree: true });
   }
 
   // ---------- Proposer sa langue au visiteur, une seule fois, sans jamais changer de page à sa place
