@@ -33,6 +33,7 @@
   }
 
   // Un même geste n'est compté qu'une fois par page ouverte.
+  // Noms : le détail important d'abord, car un téléphone n'affiche que 24 lettres environ.
   function compter(nom) {
     if (deja[nom]) return;
     deja[nom] = true;
@@ -41,20 +42,20 @@
 
   // ---------- Téléchargements, bandes-annonces, café, avis. Le lien s'ouvre sans attendre le compteur.
   var JEUX = {
-    'EchoesOfTheAtrium_Android.apk': 'Echoes, Android', 'EchoesOfTheAtrium_PC.zip': 'Echoes, PC',
-    'NatureRush_Android.apk': 'Nature Rush, Android', 'NatureRush_PC.zip': 'Nature Rush, PC'
+    'EchoesOfTheAtrium_Android.apk': 'Echoes Android', 'EchoesOfTheAtrium_PC.zip': 'Echoes PC',
+    'NatureRush_Android.apk': 'Nature Rush Android', 'NatureRush_PC.zip': 'Nature Rush PC'
   };
-  function bandeAnnonce(e) { compter('Bande-annonce : ' + (e.closest('#echoes') ? 'Echoes' : 'Nature Rush')); }
+  function bandeAnnonce(e) { compter('Vidéo ' + (e.closest('#echoes') ? 'Echoes' : 'Nature Rush') + ' lancée'); }
   function clic(e) {
     if (e.button > 1 || !e.target.closest) return;
     var bouton = e.target.closest('.video-youtube'), a = e.target.closest('a[href]');
     if (bouton) bandeAnnonce(bouton);
     if (!a) return;
     var jeu = JEUX[a.pathname.split('/').pop()];
-    if (jeu) compter('Téléchargement : ' + jeu);
+    if (jeu) compter(jeu + ' téléchargé');
     if (a.hostname === 'wa.me') {
       var message = decodeURIComponent(a.search);
-      if (/pas les moyens/.test(message)) compter('PDF demandés gratuitement');
+      if (/pas les moyens/.test(message)) compter('PDF gratuits demandés');
       else if (/t'offre un café/.test(message)) compter('Café proposé');
     }
   }
@@ -70,8 +71,8 @@
     var chapitres = liens.map(function (a) { return document.getElementById(a.hash.slice(1)); });
     var fin = liens.findIndex(function (a) { return /Aller plus loin/.test(a.textContent); });
     if (fin < 0) fin = liens.length - 1;
-    var cours = 'Cours ' + (/echoes/.test(location.pathname) ? 'Echoes' : 'Nature Rush') + ' : ';
-    var etapes = [[0, 'lecture commencée'], [Math.round(fin / 2), 'lu à moitié'], [fin, "lu jusqu'au bout"]].map(function (x) { return { des: x[0], nom: cours + x[1], temps: 0 }; });
+    var cours = 'Cours ' + (/echoes/.test(location.pathname) ? 'Echoes' : 'Nature Rush') + ' ';
+    var etapes = [[0, 'commencé'], [Math.round(fin / 2), 'à moitié'], [fin, 'terminé']].map(function (x) { return { des: x[0], nom: cours + x[1], temps: 0 }; });
     var horloge = setInterval(function () {
       if (document.visibilityState !== 'visible') return;
       var ici = 0;
