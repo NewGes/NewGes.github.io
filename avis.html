@@ -51,6 +51,7 @@
   #message.erreur { color: var(--erreur); }
   footer { color: var(--doux); font-size: .85rem; margin-top: 30px; }
 </style>
+<script src="compteur.js" data-site="5df9e50b-4e82-4387-963b-69896ba2a506" data-domaine="newges.github.io" data-script="https://cloud.umami.is/script.js" defer></script>
 </head>
 <body>
 <main>
@@ -264,6 +265,7 @@
       try { await navigator.clipboard.writeText(t); t = 'Voici mon avis sur ' + r.jeu + ' (je colle le texte juste après) :'; dire('Ton avis est long : il est copié. Colle-le dans la conversation WhatsApp qui s\'ouvre.'); }
       catch (e) { dire('Ton avis est long : utilise « Enregistrer mes réponses », puis envoie-moi le fichier.', true); return; }
     }
+    document.dispatchEvent(new Event('avis-envoye'));
     window.open('https://wa.me/243822717275?text=' + encodeURIComponent(t), '_blank', 'noopener');
   });
   document.getElementById('copier').addEventListener('click', async () => {
