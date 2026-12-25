@@ -2,7 +2,7 @@
 // Ce qui est noté est expliqué aux visiteurs dans conditions.html.
 (function () {
   'use strict';
-  var balise = document.currentScript, attente = [], deja = {};
+  var balise = document.currentScript, domaines = balise.dataset.domaine.split(','), attente = [], deja = {};
 
   // ---------- D'où vient la personne : chaque réseau a son lien, ?wa pour WhatsApp, ?fb pour Facebook...
   var RESEAUX = { wa: 'whatsapp.com', yt: 'youtube.com', fb: 'facebook.com', li: 'linkedin.com', ig: 'instagram.com', tt: 'tiktok.com', x: 'x.com' };
@@ -16,12 +16,19 @@
   var moi = /[?&]moi(=non)?(?:&|$)/.exec(location.search);
   if (moi) {
     try {
+      var avant = localStorage.getItem('umami.disabled');
       if (moi[1]) localStorage.removeItem('umami.disabled'); else localStorage.setItem('umami.disabled', '1');
-      dire(moi[1] ? 'Tes visites sont de nouveau comptées sur cet appareil.' : "C'est noté : tes visites depuis cet appareil ne sont plus comptées.");
+      if (!avant || moi[1]) dire(moi[1] ? 'Tes visites sont de nouveau comptées sur cet appareil.' : "C'est noté : tes visites depuis cet appareil ne sont plus comptées.");
     } catch (e) { dire('Ce navigateur ne peut pas garder ce réglage.'); }
   }
   // L'adresse redevient simple : si la personne la recopie, l'étiquette ne part pas avec.
-  if (origine || moi) history.replaceState(history.state, '', location.pathname + location.hash);
+  if (origine || moi) {
+    var reste = location.search.slice(1).split('&').filter(function (p) {
+      var cle = p.split('=')[0];
+      return cle && cle !== 'moi' && !Object.prototype.hasOwnProperty.call(RESEAUX, cle);
+    }).join('&');
+    history.replaceState(history.state, '', location.pathname + (reste ? '?' + reste : '') + location.hash);
+  }
 
   function dire(texte) {
     var p = document.createElement('p');
@@ -66,10 +73,10 @@
 
   // ---------- Cours : ouvrir la page ne suffit pas, il faut rester 30 secondes au même endroit du cours
   var PAS = 5, DUREE = 30;
-  var liens = [].slice.call(document.querySelectorAll('#chapitres a[href^="#"]'));
+  var liens = [].slice.call(document.querySelectorAll('#chapitres a'));
   if (liens.length) {
     var chapitres = liens.map(function (a) { return document.getElementById(a.hash.slice(1)); });
-    var fin = liens.findIndex(function (a) { return /Aller plus loin/.test(a.textContent); });
+    var fin = liens.findIndex(function (a) { return a.hasAttribute('data-fin'); });
     if (fin < 0) fin = liens.length - 1;
     var cours = 'Cours ' + (/echoes/.test(location.pathname) ? 'Echoes' : 'Nature Rush') + ' ';
     var etapes = [[0, 'commencé'], [Math.round(fin / 2), 'à moitié'], [fin, 'terminé']].map(function (x) { return { des: x[0], nom: cours + x[1], temps: 0 }; });
@@ -83,8 +90,12 @@
   }
 
   // ---------- Le compteur lui-même : la visite est notée dès qu'il est chargé, sans attendre les images
+  // Une page lue à travers Google Traduction compte comme la page elle-même.
   window.avantEnvoi = function (type, donnees) {
     if (origine) donnees.referrer = origine;
+    else if (domaines.some(function (d) { return String(donnees.referrer).indexOf('//' + d) >= 0; })) donnees.referrer = '';
+    donnees.hostname = domaines[0];
+    donnees.url = String(donnees.url).replace('//' + location.host, '//' + domaines[0]).replace(/index\.html$/, '');
     return donnees;
   };
   function lancer() {

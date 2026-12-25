@@ -1,19 +1,20 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Ton avis compte : Echoes of the Atrium et Nature Rush</title>
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Donne ton avis sur Echoes of the Atrium et Nature Rush">
-<meta property="og:description" content="Quelques questions rapides pour améliorer les deux jeux.">
-<link rel="canonical" href="https://newges.github.io/avis.html">
-<meta property="og:url" content="https://newges.github.io/avis.html">
-<meta property="og:image" content="https://newges.github.io/images/partage.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta content="website" property="og:type"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="Donne ton avis sur Echoes of the Atrium et Nature Rush" property="og:title"/>
+<meta content="Quelques questions rapides pour améliorer les deux jeux." property="og:description"/>
+<link href="https://newges.github.io/avis.html" rel="canonical"/>
+<meta content="https://newges.github.io/avis.html" property="og:url"/>
+<meta content="https://newges.github.io/images/partage.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
 <style>
   :root {
     --fond: #0f1215; --carte: #171b20; --bord: #2a3038; --texte: #e8e6e1; --doux: #9aa3ad;
@@ -50,140 +51,194 @@
   #message { margin-top: 14px; min-height: 1.4em; color: var(--accent2); }
   #message.erreur { color: var(--erreur); }
   footer { color: var(--doux); font-size: .85rem; margin-top: 30px; }
+
+  /* ---------- Langues ---------- */
+  .langues, .langues *, .proposition, .proposition * { box-sizing: border-box; }
+  .langues { position: relative; font: 400 1rem/1.35 "Instrument Sans", "Segoe UI", system-ui, sans-serif; }
+  .langues summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; font-size: .95rem; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; list-style: none; }
+  .langues summary::-webkit-details-marker { display: none; }
+  .langues summary:hover, .langues[open] summary { background: rgba(128, 140, 150, .28); }
+  .langues-choix { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: min(21rem, calc(100vw - 32px)); max-height: min(74vh, 36rem); overflow-y: auto; padding: 12px; border: 1px solid rgba(214, 224, 231, .2); border-radius: 16px; background: #0a1119; color: #d6e0e7; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); text-align: left; }
+  .langues-choix ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .langues-choix li { margin: 0; }
+  .langues-choix a { display: block; padding: 11px 12px; border: 0; border-radius: 10px; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; white-space: normal; }
+  .langues-choix a:hover, .langues-choix a:focus-visible { background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; }
+  .langues-choix a small { display: block; margin-top: 3px; color: #a3b4c1; font-size: .88rem; font-weight: 400; }
+  .langues-choix a[aria-current] { color: #f2c53d; }
+  .langues-choix p { margin: 12px 0 4px; padding: 14px 12px 0; border-top: 1px solid rgba(214, 224, 231, .2); color: #a3b4c1; font-size: .88rem; }
+  .langues-choix ul + a { margin-top: 2px; }
+  .proposition { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: 36rem; margin: 0 auto; padding-block: 14px; padding-inline: 20px 60px; border: 1px solid rgba(214, 224, 231, .25); border-radius: 16px; background: #0a1119; color: #fff; font: 400 1rem/1.4 "Instrument Sans", "Segoe UI", system-ui, sans-serif; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .proposition p { flex: 1 1 13rem; margin: 0; }
+  .proposition a { padding: 11px 18px; border-radius: 999px; background: #f2c53d; color: #16351f; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .proposition button { position: absolute; top: 50%; inset-inline-end: 10px; transform: translateY(-50%); width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #a3b4c1; font: 400 1.5rem/1 system-ui, sans-serif; cursor: pointer; }
+  .proposition button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  @media (max-width: 480px) { .proposition button { top: 8px; transform: none; } }
+  @media print { .langues, .proposition { display: none; } }
+  .haut-page { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 18px; }
 </style>
-<script src="compteur.js" data-site="5df9e50b-4e82-4387-963b-69896ba2a506" data-domaine="newges.github.io" data-script="https://cloud.umami.is/script.js" defer></script>
+<link rel="alternate" hreflang="fr" href="https://newges.github.io/avis.html">
+<link rel="alternate" hreflang="ln" href="https://newges.github.io/ln/avis.html">
+<link rel="alternate" hreflang="sw" href="https://newges.github.io/sw/avis.html">
+<link rel="alternate" hreflang="en" href="https://newges.github.io/en/avis.html">
+<link rel="alternate" hreflang="es" href="https://newges.github.io/es/avis.html">
+<link rel="alternate" hreflang="pt" href="https://newges.github.io/pt/avis.html">
+<link rel="alternate" hreflang="de" href="https://newges.github.io/de/avis.html">
+<link rel="alternate" hreflang="zh-Hans" href="https://newges.github.io/zh/avis.html">
+<link rel="alternate" hreflang="x-default" href="https://newges.github.io/avis.html">
+<script src="langues.js" defer></script>
+<script src="compteur.js" data-site="5df9e50b-4e82-4387-963b-69896ba2a506" data-domaine="newges.github.io,newges-github-io.translate.goog" data-script="https://cloud.umami.is/script.js" defer></script>
 </head>
 <body>
 <main>
-  <p><a href="index.html" style="color:var(--accent)">Retour au portfolio</a></p>
-  <h1>Ton avis compte</h1>
-  <p class="intro">Merci de tester mes jeux ! Réponds à ce que tu veux : rien n'est obligatoire sauf le nom du jeu.
+<div class="haut-page"><a href="./" style="color:var(--accent)">Retour au portfolio</a>
+<details class="langues" data-ecrites="fr ln sw en es pt de zh">
+<summary aria-label="Langue : Français"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span translate="no">Français</span></summary>
+<div class="langues-choix">
+<ul translate="no">
+<li><a href="avis.html" lang="fr" data-l="fr" hreflang="fr" aria-current="true">Français</a></li>
+<li><a href="ln/avis.html" lang="ln" data-l="ln" hreflang="ln">Lingala</a></li>
+<li><a href="sw/avis.html" lang="sw" data-l="sw" hreflang="sw">Kiswahili</a></li>
+<li><a href="en/avis.html" lang="en" data-l="en" hreflang="en">English</a></li>
+<li><a href="es/avis.html" lang="es" data-l="es" hreflang="es">Español</a></li>
+<li><a href="pt/avis.html" lang="pt" data-l="pt" hreflang="pt">Português</a></li>
+<li><a href="de/avis.html" lang="de" data-l="de" hreflang="de">Deutsch</a></li>
+<li><a href="zh/avis.html" lang="zh-Hans" data-l="zh" hreflang="zh-Hans">中文</a></li>
+</ul>
+<p>Traduction automatique par Google</p>
+<ul translate="no">
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=kg&amp;_x_tr_hl=kg" lang="kg" data-l="kg" data-auto rel="nofollow">Kikongo</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=lua&amp;_x_tr_hl=lua" lang="lua" data-l="lua" data-auto rel="nofollow">Tshiluba</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=ar&amp;_x_tr_hl=ar" lang="ar" data-l="ar" data-auto rel="nofollow">العربية</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=hi&amp;_x_tr_hl=hi" lang="hi" data-l="hi" data-auto rel="nofollow">हिन्दी</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=ru&amp;_x_tr_hl=ru" lang="ru" data-l="ru" data-auto rel="nofollow">Русский</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja" lang="ja" data-l="ja" data-auto rel="nofollow">日本語</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=ko&amp;_x_tr_hl=ko" lang="ko" data-l="ko" data-auto rel="nofollow">한국어</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=tr&amp;_x_tr_hl=tr" lang="tr" data-l="tr" data-auto rel="nofollow">Türkçe</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=it&amp;_x_tr_hl=it" lang="it" data-l="it" data-auto rel="nofollow">Italiano</a></li>
+<li><a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=nl&amp;_x_tr_hl=nl" lang="nl" data-l="nl" data-auto rel="nofollow">Nederlands</a></li>
+</ul>
+<a href="https://newges-github-io.translate.goog/avis.html?_x_tr_sl=fr&amp;_x_tr_tl=en&amp;_x_tr_hl=en" lang="fr" data-l="autres" data-auto rel="nofollow">Autres langues…<small>À choisir tout en haut de la page qui s'ouvre.</small></a>
+</div>
+</details></div>
+<h1>Ton avis compte</h1>
+<p class="intro">Merci de tester mes jeux ! Réponds à ce que tu veux : rien n'est obligatoire sauf le nom du jeu.
   À la fin, clique sur <b>Envoyer sur WhatsApp</b> : le message est déjà écrit, il ne te reste qu'à appuyer sur Envoyer.
   Tant que tu n'as pas appuyé, rien ne part.</p>
-
-  <form id="f" novalidate>
-    <fieldset>
-      <legend>Toi et ton appareil</legend>
-      <label class="q" for="pseudo">Prénom ou pseudo <span class="aide">(facultatif)</span></label>
-      <input type="text" id="pseudo" name="Prénom ou pseudo" autocomplete="nickname">
-
-      <label class="q">Quel jeu as-tu testé ?</label>
-      <div class="choix" id="jeux">
-        <label><input type="radio" name="Jeu" value="Echoes of the Atrium" required> Echoes of the Atrium</label>
-        <label><input type="radio" name="Jeu" value="Nature Rush : Arena Escape"> Nature Rush : Arena Escape</label>
-      </div>
-
-      <label class="q">Sur quel appareil ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Appareil" value="PC Windows"> PC Windows</label>
-        <label><input type="radio" name="Appareil" value="Téléphone Android"> Téléphone Android</label>
-        <label><input type="radio" name="Appareil" value="Tablette Android"> Tablette Android</label>
-        <label><input type="radio" name="Appareil" value="iPhone ou iPad"> iPhone ou iPad</label>
-      </div>
-      <label class="q" for="modele">Modèle exact <span class="aide">(ex. : Samsung Galaxy A54, PC portable avec RTX 3050…)</span></label>
-      <input type="text" id="modele" name="Modèle">
-
-      <label class="q">Combien de temps as-tu joué ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Temps de jeu" value="Moins de 15 min"> Moins de 15 min</label>
-        <label><input type="radio" name="Temps de jeu" value="15 à 45 min"> 15 à 45 min</label>
-        <label><input type="radio" name="Temps de jeu" value="45 min à 2 h"> 45 min à 2 h</label>
-        <label><input type="radio" name="Temps de jeu" value="Plus de 2 h"> Plus de 2 h</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Tes notes (de 1 à 10)</legend>
-      <div id="notes"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Ton ressenti</legend>
-      <label class="q">La difficulté</label>
-      <div class="choix">
-        <label><input type="radio" name="Difficulté" value="Trop facile"> Trop facile</label>
-        <label><input type="radio" name="Difficulté" value="Juste bien"> Juste bien</label>
-        <label><input type="radio" name="Difficulté" value="Un peu dur"> Un peu dur</label>
-        <label><input type="radio" name="Difficulté" value="Beaucoup trop dur"> Beaucoup trop dur</label>
-      </div>
-      <label class="q">La fluidité</label>
-      <div class="choix">
-        <label><input type="radio" name="Fluidité" value="Toujours fluide"> Toujours fluide</label>
-        <label><input type="radio" name="Fluidité" value="Quelques ralentissements"> Quelques ralentissements</label>
-        <label><input type="radio" name="Fluidité" value="Souvent saccadé"> Souvent saccadé</label>
-        <label><input type="radio" name="Fluidité" value="Le jeu a planté"> Le jeu a planté</label>
-      </div>
-      <label class="q" for="prefere">Ce que tu as préféré</label>
-      <textarea id="prefere" name="Ce que j'ai préféré"></textarea>
-      <label class="q" for="frustre">Ce qui t'a ennuyé ou frustré</label>
-      <textarea id="frustre" name="Ce qui m'a ennuyé ou frustré"></textarea>
-      <label class="q" for="bloque">Où as-tu été bloqué ou perdu ? <span class="aide">(niveau, endroit, objectif)</span></label>
-      <textarea id="bloque" name="Où j'ai été bloqué"></textarea>
-    </fieldset>
-
-    <fieldset class="seul" data-jeu="Echoes of the Atrium">
-      <legend>Spécial Echoes of the Atrium</legend>
-      <label class="q">Jusqu'où es-tu allé ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Echoes : progression" value="Niveau 1"> Niveau 1</label>
-        <label><input type="radio" name="Echoes : progression" value="Niveau 2"> Niveau 2</label>
-        <label><input type="radio" name="Echoes : progression" value="Niveau 3"> Niveau 3</label>
-        <label><input type="radio" name="Echoes : progression" value="Une fin vue"> J'ai vu une fin</label>
-      </div>
-      <label class="q">Le jeu t'a-t-il fait peur ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Echoes : peur" value="Pas du tout"> Pas du tout</label>
-        <label><input type="radio" name="Echoes : peur" value="Un peu"> Un peu</label>
-        <label><input type="radio" name="Echoes : peur" value="Oui, vraiment"> Oui, vraiment</label>
-      </div>
-      <label class="q" for="ea_histoire">As-tu compris l'histoire d'Élise et de l'Institut ?</label>
-      <textarea id="ea_histoire" name="Echoes : histoire comprise ?"></textarea>
-    </fieldset>
-
-    <fieldset class="seul" data-jeu="Nature Rush : Arena Escape">
-      <legend>Spécial Nature Rush</legend>
-      <label class="q">Jusqu'où es-tu allé ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Nature Rush : progression" value="Niveau 1"> Niveau 1</label>
-        <label><input type="radio" name="Nature Rush : progression" value="Niveau 2"> Niveau 2</label>
-        <label><input type="radio" name="Nature Rush : progression" value="Niveau 3"> Niveau 3</label>
-        <label><input type="radio" name="Nature Rush : progression" value="Tout fini"> Tout fini</label>
-      </div>
-      <label class="q">Le gardien était…</label>
-      <div class="choix">
-        <label><input type="radio" name="Nature Rush : gardien" value="Trop lent"> Trop lent</label>
-        <label><input type="radio" name="Nature Rush : gardien" value="Bien dosé"> Bien dosé</label>
-        <label><input type="radio" name="Nature Rush : gardien" value="Trop rapide"> Trop rapide</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Bugs et idées</legend>
-      <label class="q" for="bugs">Bugs rencontrés <span class="aide">(ce qui s'est passé, où, et comment le refaire si possible)</span></label>
-      <textarea id="bugs" name="Bugs"></textarea>
-      <label class="q" for="idees">Tes idées pour améliorer le jeu</label>
-      <textarea id="idees" name="Idées"></textarea>
-      <label class="q">Tu le conseillerais à un ami ? <span class="aide">(0 = jamais, 10 = sans hésiter)</span></label>
-      <div class="note" id="reco"></div>
-      <label class="q">Combien paierais-tu pour la version complète ?</label>
-      <div class="choix">
-        <label><input type="radio" name="Prix acceptable" value="Gratuit seulement"> Gratuit seulement</label>
-        <label><input type="radio" name="Prix acceptable" value="1 à 3 €"> 1 à 3 €</label>
-        <label><input type="radio" name="Prix acceptable" value="4 à 10 €"> 4 à 10 €</label>
-        <label><input type="radio" name="Prix acceptable" value="Plus de 10 €"> Plus de 10 €</label>
-      </div>
-    </fieldset>
-
-    <div class="boutons">
-      <button type="button" class="principal" id="whatsapp">Envoyer sur WhatsApp</button>
-      <button type="button" class="second" id="enregistrer">Enregistrer mes réponses</button>
-      <button type="button" class="second" id="copier">Copier le texte</button>
-    </div>
-    <p id="message" role="status" aria-live="polite"></p>
-  </form>
-  <footer>Echoes of the Atrium et Nature Rush : Arena Escape · fait par Gesteph Mputu · merci pour ton aide !</footer>
+<form id="f" novalidate="">
+<fieldset>
+<legend>Toi et ton appareil</legend>
+<label class="q" for="pseudo">Prénom ou pseudo <span class="aide">(facultatif)</span></label>
+<input autocomplete="nickname" id="pseudo" name="Prénom ou pseudo" type="text"/>
+<label class="q">Quel jeu as-tu testé ?</label>
+<div class="choix" id="jeux">
+<label translate="no"><input name="Jeu" required="" type="radio" value="Echoes of the Atrium"/> Echoes of the Atrium</label>
+<label translate="no"><input name="Jeu" type="radio" value="Nature Rush : Arena Escape"/> Nature Rush : Arena Escape</label>
+</div>
+<label class="q">Sur quel appareil ?</label>
+<div class="choix">
+<label><input name="Appareil" type="radio" value="PC Windows"/> PC Windows</label>
+<label><input name="Appareil" type="radio" value="Téléphone Android"/> Téléphone Android</label>
+<label><input name="Appareil" type="radio" value="Tablette Android"/> Tablette Android</label>
+<label><input name="Appareil" type="radio" value="iPhone ou iPad"/> iPhone ou iPad</label>
+</div>
+<label class="q" for="modele">Modèle exact <span class="aide">(ex. : Samsung Galaxy A54, PC portable avec RTX 3050…)</span></label>
+<input id="modele" name="Modèle" type="text"/>
+<label class="q">Combien de temps as-tu joué ?</label>
+<div class="choix">
+<label><input name="Temps de jeu" type="radio" value="Moins de 15 min"/> Moins de 15 min</label>
+<label><input name="Temps de jeu" type="radio" value="15 à 45 min"/> 15 à 45 min</label>
+<label><input name="Temps de jeu" type="radio" value="45 min à 2 h"/> 45 min à 2 h</label>
+<label><input name="Temps de jeu" type="radio" value="Plus de 2 h"/> Plus de 2 h</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Tes notes (de 1 à 10)</legend>
+<div id="notes"></div>
+</fieldset>
+<fieldset>
+<legend>Ton ressenti</legend>
+<label class="q">La difficulté</label>
+<div class="choix">
+<label><input name="Difficulté" type="radio" value="Trop facile"/> Trop facile</label>
+<label><input name="Difficulté" type="radio" value="Juste bien"/> Juste bien</label>
+<label><input name="Difficulté" type="radio" value="Un peu dur"/> Un peu dur</label>
+<label><input name="Difficulté" type="radio" value="Beaucoup trop dur"/> Beaucoup trop dur</label>
+</div>
+<label class="q">La fluidité</label>
+<div class="choix">
+<label><input name="Fluidité" type="radio" value="Toujours fluide"/> Toujours fluide</label>
+<label><input name="Fluidité" type="radio" value="Quelques ralentissements"/> Quelques ralentissements</label>
+<label><input name="Fluidité" type="radio" value="Souvent saccadé"/> Souvent saccadé</label>
+<label><input name="Fluidité" type="radio" value="Le jeu a planté"/> Le jeu a planté</label>
+</div>
+<label class="q" for="prefere">Ce que tu as préféré</label>
+<textarea id="prefere" name="Ce que j'ai préféré"></textarea>
+<label class="q" for="frustre">Ce qui t'a ennuyé ou frustré</label>
+<textarea id="frustre" name="Ce qui m'a ennuyé ou frustré"></textarea>
+<label class="q" for="bloque">Où as-tu été bloqué ou perdu ? <span class="aide">(niveau, endroit, objectif)</span></label>
+<textarea id="bloque" name="Où j'ai été bloqué"></textarea>
+</fieldset>
+<fieldset class="seul" data-jeu="Echoes of the Atrium">
+<legend>Spécial <span translate="no">Echoes of the Atrium</span></legend>
+<label class="q">Jusqu'où es-tu allé ?</label>
+<div class="choix">
+<label><input name="Echoes : progression" type="radio" value="Niveau 1"/> Niveau 1</label>
+<label><input name="Echoes : progression" type="radio" value="Niveau 2"/> Niveau 2</label>
+<label><input name="Echoes : progression" type="radio" value="Niveau 3"/> Niveau 3</label>
+<label><input name="Echoes : progression" type="radio" value="Une fin vue"/> J'ai vu une fin</label>
+</div>
+<label class="q">Le jeu t'a-t-il fait peur ?</label>
+<div class="choix">
+<label><input name="Echoes : peur" type="radio" value="Pas du tout"/> Pas du tout</label>
+<label><input name="Echoes : peur" type="radio" value="Un peu"/> Un peu</label>
+<label><input name="Echoes : peur" type="radio" value="Oui, vraiment"/> Oui, vraiment</label>
+</div>
+<label class="q" for="ea_histoire">As-tu compris l'histoire d'Élise et de l'Institut ?</label>
+<textarea id="ea_histoire" name="Echoes : histoire comprise ?"></textarea>
+</fieldset>
+<fieldset class="seul" data-jeu="Nature Rush : Arena Escape">
+<legend>Spécial <span translate="no">Nature Rush</span></legend>
+<label class="q">Jusqu'où es-tu allé ?</label>
+<div class="choix">
+<label><input name="Nature Rush : progression" type="radio" value="Niveau 1"/> Niveau 1</label>
+<label><input name="Nature Rush : progression" type="radio" value="Niveau 2"/> Niveau 2</label>
+<label><input name="Nature Rush : progression" type="radio" value="Niveau 3"/> Niveau 3</label>
+<label><input name="Nature Rush : progression" type="radio" value="Tout fini"/> Tout fini</label>
+</div>
+<label class="q">Le gardien était…</label>
+<div class="choix">
+<label><input name="Nature Rush : gardien" type="radio" value="Trop lent"/> Trop lent</label>
+<label><input name="Nature Rush : gardien" type="radio" value="Bien dosé"/> Bien dosé</label>
+<label><input name="Nature Rush : gardien" type="radio" value="Trop rapide"/> Trop rapide</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>Bugs et idées</legend>
+<label class="q" for="bugs">Bugs rencontrés <span class="aide">(ce qui s'est passé, où, et comment le refaire si possible)</span></label>
+<textarea id="bugs" name="Bugs"></textarea>
+<label class="q" for="idees">Tes idées pour améliorer le jeu</label>
+<textarea id="idees" name="Idées"></textarea>
+<label class="q">Tu le conseillerais à un ami ? <span class="aide">(0 = jamais, 10 = sans hésiter)</span></label>
+<div class="note" id="reco"></div>
+<label class="q">Combien paierais-tu pour la version complète ?</label>
+<div class="choix">
+<label><input name="Prix acceptable" type="radio" value="Gratuit seulement"/> Gratuit seulement</label>
+<label><input name="Prix acceptable" type="radio" value="1 à 3 €"/> 1 à 3 €</label>
+<label><input name="Prix acceptable" type="radio" value="4 à 10 €"/> 4 à 10 €</label>
+<label><input name="Prix acceptable" type="radio" value="Plus de 10 €"/> Plus de 10 €</label>
+</div>
+</fieldset>
+<div class="boutons">
+<button class="principal" id="whatsapp" type="button">Envoyer sur WhatsApp</button>
+<button class="second" id="enregistrer" type="button">Enregistrer mes réponses</button>
+<button class="second" id="copier" type="button">Copier le texte</button>
+</div>
+<p aria-live="polite" id="message" role="status"></p>
+</form>
+<footer><span translate="no">Echoes of the Atrium</span> et <span translate="no">Nature Rush : Arena Escape</span> · fait par Gesteph Mputu · merci pour ton aide !</footer>
 </main>
 <script>
+  const T = {};
   const notes = [
     ['Note générale', 'note_generale'], ['Plaisir de jeu', 'plaisir'], ['Commandes (facilité)', 'commandes'],
     ['Graphismes', 'graphismes'], ['Sons et musique', 'sons'], ['Ambiance et histoire', 'ambiance']
@@ -203,7 +258,7 @@
   for (const [titre] of notes) {
     const l = document.createElement('label');
     l.className = 'q';
-    l.textContent = titre;
+    l.textContent = T[titre] || titre;
     zone.appendChild(l);
     const tmp = document.createElement('div');
     zone.appendChild(tmp);
@@ -241,7 +296,7 @@
     return { jeu, texte: lignes.join('\n') + '\n' };
   }
   const msg = document.getElementById('message');
-  function dire(t, erreur) { msg.textContent = t; msg.className = erreur ? 'erreur' : ''; }
+  function dire(t, erreur) { msg.textContent = T[t] || t; msg.className = erreur ? 'erreur' : ''; }
 
   document.getElementById('enregistrer').addEventListener('click', () => {
     const r = texte();

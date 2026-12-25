@@ -30,6 +30,10 @@ kbd { padding: .06em .42em; border: 1px solid #a9b6b1; border-bottom-width: 3px;
 .barre-titre { flex: 1; min-width: 0; overflow: hidden; color: var(--nuit-doux); font-size: .92rem; text-overflow: ellipsis; white-space: nowrap; }
 .barre button { min-height: 40px; padding: 0 16px; border: 1px solid var(--chaud); border-radius: 999px; background: transparent; color: var(--chaud); font: 700 .95rem var(--sans); cursor: pointer; }
 .barre button:hover, .barre button[aria-expanded="true"] { background: var(--chaud); color: #14201a; }
+/* le menu des langues s'ouvre sous la barre, pas sous son bouton : sur un téléphone il a toute la largeur */
+.barre .langues { position: static; }
+.barre .langues summary { border-color: rgba(255, 255, 255, .35); }
+.barre .langues-choix { top: calc(var(--barre) + 8px); right: clamp(14px, 3vw, 28px); }
 .progression { position: absolute; left: 0; bottom: 0; width: 100%; height: 3px; background: var(--chaud); transform: scaleX(0); transform-origin: left; }
 .chapitres { position: fixed; z-index: 19; top: var(--barre); right: 0; width: min(100%, 26rem); max-height: calc(100dvh - var(--barre)); overflow-y: auto; padding: 12px 0 28px; background: var(--nuit); color: var(--nuit-encre); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
 .chapitres[hidden] { display: none; }
@@ -167,7 +171,10 @@ table .gi { display: inline-block; width: 26px; height: 26px; margin-right: 8px;
 .fin .signature { margin: 40px 0 0; font-size: .92rem; }
 
 @media (max-width: 700px) {
+  .barre { gap: 10px; }
   .barre-titre { visibility: hidden; }
+  .barre .langues summary { width: 40px; padding: 0; justify-content: center; }
+  .barre .langues summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   table.lignes, table.lignes tbody, table.lignes tr, table.lignes td { display: block; width: 100% !important; }
   table.lignes thead { display: block; }
   table.lignes thead tr { display: block; }

@@ -1,21 +1,22 @@
 <!DOCTYPE html>
+
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Gesteph Mputu : deux jeux créés avec Unreal Engine 5</title>
-<meta name="description" content="Portfolio de Gesteph Mputu, créateur de jeux vidéo et ingénieur en IA : Echoes of the Atrium et Nature Rush : Arena Escape, deux jeux Unreal Engine 5.7 en phase de test.">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Gesteph Mputu : deux jeux à tester, deux cours à lire">
-<meta property="og:description" content="Portfolio de Gesteph Mputu, créateur de jeux vidéo et ingénieur en IA : Echoes of the Atrium et Nature Rush : Arena Escape, deux jeux Unreal Engine 5.7 en phase de test.">
-<link rel="canonical" href="https://newges.github.io/">
-<meta property="og:url" content="https://newges.github.io/">
-<meta property="og:image" content="https://newges.github.io/images/partage.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1119'/%3E%3Cpath d='M16 0h9a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7h-9z' fill='%23f2c53d'/%3E%3Ccircle cx='9.5' cy='16' r='3.2' fill='none' stroke='%238fd8e6' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='16' r='3.4' fill='%2316351f'/%3E%3C/svg%3E">
+<meta content="Portfolio de Gesteph Mputu, créateur de jeux vidéo et ingénieur en IA : Echoes of the Atrium et Nature Rush : Arena Escape, deux jeux Unreal Engine 5.7 en phase de test." name="description"/>
+<meta content="website" property="og:type"/>
+<meta content="fr_FR" property="og:locale"/>
+<meta content="Gesteph Mputu : deux jeux à tester, deux cours à lire" property="og:title"/>
+<meta content="Portfolio de Gesteph Mputu, créateur de jeux vidéo et ingénieur en IA : Echoes of the Atrium et Nature Rush : Arena Escape, deux jeux Unreal Engine 5.7 en phase de test." property="og:description"/>
+<link href="https://newges.github.io/" rel="canonical"/>
+<meta content="https://newges.github.io/" property="og:url"/>
+<meta content="https://newges.github.io/images/partage.jpg" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a1119'/%3E%3Cpath d='M16 0h9a7 7 0 0 1 7 7v18a7 7 0 0 1-7 7h-9z' fill='%23f2c53d'/%3E%3Ccircle cx='9.5' cy='16' r='3.2' fill='none' stroke='%238fd8e6' stroke-width='1.6'/%3E%3Ccircle cx='23' cy='16' r='3.4' fill='%2316351f'/%3E%3C/svg%3E" rel="icon"/>
 <style>
   @font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
   @font-face { font-family: "Instrument Sans"; src: url("fonts/InstrumentSans-Italic.woff") format("woff"); font-weight: 400; font-style: italic; font-display: swap; }
@@ -249,248 +250,312 @@
   .video-youtube span { position: absolute; left: 20px; bottom: 20px; padding: 11px 20px; border-radius: 999px; background: #fff; color: #111; font: 700 1rem var(--sans); }
   iframe.bande-annonce { border: 0; }
   @media (max-width: 760px) { .cafe { grid-template-columns: 1fr; } }
+
+  /* ---------- Langues ---------- */
+  .langues, .langues *, .proposition, .proposition * { box-sizing: border-box; }
+  .langues { position: relative; font: 400 1rem/1.35 "Instrument Sans", "Segoe UI", system-ui, sans-serif; }
+  .langues summary { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 1px solid currentColor; border-radius: 999px; font-size: .95rem; font-weight: 700; line-height: 1; white-space: nowrap; cursor: pointer; list-style: none; }
+  .langues summary::-webkit-details-marker { display: none; }
+  .langues summary:hover, .langues[open] summary { background: rgba(128, 140, 150, .28); }
+  .langues-choix { position: absolute; z-index: 40; top: calc(100% + 8px); right: 0; width: min(21rem, calc(100vw - 32px)); max-height: min(74vh, 36rem); overflow-y: auto; padding: 12px; border: 1px solid rgba(214, 224, 231, .2); border-radius: 16px; background: #0a1119; color: #d6e0e7; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); text-align: left; }
+  .langues-choix ul { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; margin: 0; padding: 0; list-style: none; }
+  .langues-choix li { margin: 0; }
+  .langues-choix a { display: block; padding: 11px 12px; border: 0; border-radius: 10px; color: inherit; font-size: 1rem; font-weight: 700; text-decoration: none; white-space: normal; }
+  .langues-choix a:hover, .langues-choix a:focus-visible { background: rgba(255, 255, 255, .1); color: #fff; text-decoration: none; }
+  .langues-choix a small { display: block; margin-top: 3px; color: #a3b4c1; font-size: .88rem; font-weight: 400; }
+  .langues-choix a[aria-current] { color: #f2c53d; }
+  .langues-choix p { margin: 12px 0 4px; padding: 14px 12px 0; border-top: 1px solid rgba(214, 224, 231, .2); color: #a3b4c1; font-size: .88rem; }
+  .langues-choix ul + a { margin-top: 2px; }
+  .proposition { position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; max-width: 36rem; margin: 0 auto; padding-block: 14px; padding-inline: 20px 60px; border: 1px solid rgba(214, 224, 231, .25); border-radius: 16px; background: #0a1119; color: #fff; font: 400 1rem/1.4 "Instrument Sans", "Segoe UI", system-ui, sans-serif; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+  .proposition p { flex: 1 1 13rem; margin: 0; }
+  .proposition a { padding: 11px 18px; border-radius: 999px; background: #f2c53d; color: #16351f; font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .proposition button { position: absolute; top: 50%; inset-inline-end: 10px; transform: translateY(-50%); width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #a3b4c1; font: 400 1.5rem/1 system-ui, sans-serif; cursor: pointer; }
+  .proposition button:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  @media (max-width: 480px) { .proposition button { top: 8px; transform: none; } }
+  @media print { .langues, .proposition { display: none; } }
+  .entete nav { margin-left: auto; }
+  .entete .langues { align-self: center; }
+  .entete .langues summary { border-color: rgba(255, 255, 255, .5); background: rgba(3, 6, 9, .35); }
+  @media (max-width: 760px) {
+    .entete nav { margin-left: 0; }
+    .entete .langues { position: absolute; top: 13px; right: var(--marge); }
+    .signature small { max-width: calc(100vw - 2 * var(--marge)); }
+  }
+  /* dans les autres langues, « À lire en ligne » devient une phrase plus longue : elle passe a la ligne au lieu d'elargir la page */
+  html:not([lang="fr"]) .liste-liens a, html:not([lang="fr"]) .lien-attente { flex-wrap: wrap; gap: 2px 16px; }
+  html:not([lang="fr"]) .lien-type { white-space: normal; }
+  .cafe-somme small { display: block; margin-top: 8px; color: var(--brume-douce); font: 400 1rem/1.3 var(--sans); }
 </style>
-<script src="compteur.js" data-site="5df9e50b-4e82-4387-963b-69896ba2a506" data-domaine="newges.github.io" data-script="https://cloud.umami.is/script.js" defer></script>
+<link rel="alternate" hreflang="fr" href="https://newges.github.io/">
+<link rel="alternate" hreflang="ln" href="https://newges.github.io/ln/">
+<link rel="alternate" hreflang="sw" href="https://newges.github.io/sw/">
+<link rel="alternate" hreflang="en" href="https://newges.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://newges.github.io/es/">
+<link rel="alternate" hreflang="pt" href="https://newges.github.io/pt/">
+<link rel="alternate" hreflang="de" href="https://newges.github.io/de/">
+<link rel="alternate" hreflang="zh-Hans" href="https://newges.github.io/zh/">
+<link rel="alternate" hreflang="x-default" href="https://newges.github.io/">
+<script src="langues.js" defer></script>
+<script src="compteur.js" data-site="5df9e50b-4e82-4387-963b-69896ba2a506" data-domaine="newges.github.io,newges-github-io.translate.goog" data-script="https://cloud.umami.is/script.js" defer></script>
 </head>
 <body id="haut">
-
 <header class="entete">
-  <h1 class="signature"><a href="#haut">Gesteph Mputu</a><small>Créateur de jeux vidéo et ingénieur en IA</small></h1>
-  <nav aria-label="Sections de la page">
-    <a href="#echoes">Les jeux</a>
-    <a href="#atelier">Fabrication</a>
-    <a href="#jouer">Jouer</a>
-    <a href="#apprendre">Cours</a>
-    <a href="#apropos">Contact</a>
-  </nav>
-</header>
-
-<div class="diptyque">
-  <a class="volet volet-ea" href="#echoes">
-    <img src="images/ea_heros.jpg" alt="">
-    <span class="volet-texte">
-      <span class="volet-titre">Echoes of the Atrium</span>
-      <span class="volet-pitch">Horreur à la première personne. Retrouvez Élise dans l'institut où elle a disparu.</span>
-      <span class="volet-appel">Découvrir le jeu</span>
-    </span>
-  </a>
-  <a class="volet volet-nr" href="#naturerush">
-    <img src="images/nr_heros.jpg" alt="">
-    <span class="volet-texte">
-      <span class="volet-titre">Nature Rush<small>Arena Escape</small></span>
-      <span class="volet-pitch">Course et survie en pleine nature. Ramassez les orbes, ouvrez le portail, semez le gardien.</span>
-      <span class="volet-appel">Découvrir le jeu</span>
-    </span>
-  </a>
+<h1 class="signature"><a href="#haut" translate="no">Gesteph Mputu</a><small>Créateur de jeux vidéo et ingénieur en IA</small></h1>
+<nav aria-label="Sections de la page">
+<a href="#echoes">Les jeux</a>
+<a href="#atelier">Fabrication</a>
+<a href="#jouer">Jouer</a>
+<a href="#apprendre">Cours</a>
+<a href="#apropos">Contact</a>
+</nav>
+  <details class="langues" data-ecrites="fr ln sw en es pt de zh">
+<summary aria-label="Langue : Français"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9z"/></svg><span translate="no">Français</span></summary>
+<div class="langues-choix">
+<ul translate="no">
+<li><a href="./" lang="fr" data-l="fr" hreflang="fr" aria-current="true">Français</a></li>
+<li><a href="ln/" lang="ln" data-l="ln" hreflang="ln">Lingala</a></li>
+<li><a href="sw/" lang="sw" data-l="sw" hreflang="sw">Kiswahili</a></li>
+<li><a href="en/" lang="en" data-l="en" hreflang="en">English</a></li>
+<li><a href="es/" lang="es" data-l="es" hreflang="es">Español</a></li>
+<li><a href="pt/" lang="pt" data-l="pt" hreflang="pt">Português</a></li>
+<li><a href="de/" lang="de" data-l="de" hreflang="de">Deutsch</a></li>
+<li><a href="zh/" lang="zh-Hans" data-l="zh" hreflang="zh-Hans">中文</a></li>
+</ul>
+<p>Traduction automatique par Google</p>
+<ul translate="no">
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=kg&amp;_x_tr_hl=kg" lang="kg" data-l="kg" data-auto rel="nofollow">Kikongo</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=lua&amp;_x_tr_hl=lua" lang="lua" data-l="lua" data-auto rel="nofollow">Tshiluba</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=ar&amp;_x_tr_hl=ar" lang="ar" data-l="ar" data-auto rel="nofollow">العربية</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=hi&amp;_x_tr_hl=hi" lang="hi" data-l="hi" data-auto rel="nofollow">हिन्दी</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=ru&amp;_x_tr_hl=ru" lang="ru" data-l="ru" data-auto rel="nofollow">Русский</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=ja&amp;_x_tr_hl=ja" lang="ja" data-l="ja" data-auto rel="nofollow">日本語</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=ko&amp;_x_tr_hl=ko" lang="ko" data-l="ko" data-auto rel="nofollow">한국어</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=tr&amp;_x_tr_hl=tr" lang="tr" data-l="tr" data-auto rel="nofollow">Türkçe</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=it&amp;_x_tr_hl=it" lang="it" data-l="it" data-auto rel="nofollow">Italiano</a></li>
+<li><a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=nl&amp;_x_tr_hl=nl" lang="nl" data-l="nl" data-auto rel="nofollow">Nederlands</a></li>
+</ul>
+<a href="https://newges-github-io.translate.goog/?_x_tr_sl=fr&amp;_x_tr_tl=en&amp;_x_tr_hl=en" lang="fr" data-l="autres" data-auto rel="nofollow">Autres langues…<small>À choisir tout en haut de la page qui s'ouvre.</small></a>
 </div>
-
+</details>
+</header>
+<div class="diptyque">
+<a class="volet volet-ea" href="#echoes">
+<img alt="" src="images/ea_heros.jpg"/>
+<span class="volet-texte">
+<span class="volet-titre" translate="no">Echoes of the Atrium</span>
+<span class="volet-pitch">Horreur à la première personne. Retrouvez Élise dans l'institut où elle a disparu.</span>
+<span class="volet-appel">Découvrir le jeu</span>
+</span>
+</a>
+<a class="volet volet-nr" href="#naturerush">
+<img alt="" src="images/nr_heros.jpg"/>
+<span class="volet-texte">
+<span class="volet-titre" translate="no">Nature Rush<small>Arena Escape</small></span>
+<span class="volet-pitch">Course et survie en pleine nature. Ramassez les orbes, ouvrez le portail, semez le gardien.</span>
+<span class="volet-appel">Découvrir le jeu</span>
+</span>
+</a>
+</div>
 <main>
-  <section class="intro" aria-label="Présentation">
-    <div class="contenu">
-      <p class="intro-phrase">Un institut plongé dans le noir. Une forêt qui s'est réveillée. Deux premiers jeux complets, créés avec Unreal Engine 5.7 et aujourd'hui en phase de test.</p>
-      <div class="actions">
-        <a class="bouton" href="#jouer">Télécharger les jeux</a>
-        <a class="lien-souligne" href="#echoes">Voir les bandes-annonces</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="monde monde-ea" id="echoes" aria-labelledby="titre-echoes">
-    <div class="contenu">
-      <div class="monde-grille">
-        <figure class="affiche">
-          <img src="images/ea_affiche.jpg" alt="Affiche d'Echoes of the Atrium : une silhouette fantomatique lumineuse dans un couloir sombre" loading="lazy">
-          <figcaption>Affiche du jeu, composée à partir d'une image rendue dans le moteur.</figcaption>
-        </figure>
-        <div>
-          <h2 class="titre-jeu" id="titre-echoes">Echoes of the Atrium</h2>
-          <p class="devise">Certains souvenirs refusent de s'éteindre.</p>
-          <video class="bande-annonce" controls preload="none" playsinline poster="images/ea_banniere.jpg">
-            <source src="videos/bande_annonce_echoes.mp4" type="video/mp4">
+<section aria-label="Présentation" class="intro">
+<div class="contenu">
+<p class="intro-phrase">Un institut plongé dans le noir. Une forêt qui s'est réveillée. Deux premiers jeux complets, créés avec Unreal Engine 5.7 et aujourd'hui en phase de test.</p>
+<div class="actions">
+<a class="bouton" href="#jouer">Télécharger les jeux</a>
+<a class="lien-souligne" href="#echoes">Voir les bandes-annonces</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="titre-echoes" class="monde monde-ea" id="echoes">
+<div class="contenu">
+<div class="monde-grille">
+<figure class="affiche">
+<img alt="Affiche d'Echoes of the Atrium : une silhouette fantomatique lumineuse dans un couloir sombre" loading="lazy" src="images/ea_affiche.jpg"/>
+<figcaption>Affiche du jeu, composée à partir d'une image rendue dans le moteur.</figcaption>
+</figure>
+<div>
+<h2 class="titre-jeu" id="titre-echoes" translate="no">Echoes of the Atrium</h2>
+<p class="devise">Certains souvenirs refusent de s'éteindre.</p>
+<video class="bande-annonce" controls="" playsinline="" poster="images/ea_banniere.jpg" preload="none">
+<source src="videos/bande_annonce_echoes.mp4" type="video/mp4"/>
             Votre navigateur ne lit pas cette vidéo.
           </video>
-          <p class="legende">Bande-annonce officielle, 2 min 29 s, filmée dans le jeu. Vidéo légère de 32 Mo.</p>
-          <div class="recit">
-            <p>17 septembre 2019, 3 h 07. Une panne plonge l'Institut Atrium dans le noir. À l'aube, six membres du personnel ont disparu, dont Élise Delorme, ingénieure acousticienne. Un an plus tard, le téléphone de sa petite sœur, Noa, se met à sonner : c'est le numéro d'Élise.</p>
-            <p>Vous incarnez Noa. Rétablissez le courant fusible après fusible, fouillez les archives, déchiffrez les codes cachés dans les documents et affrontez les échos qui hantent l'atrium.</p>
-          </div>
-          <dl class="faits">
-            <div><dt>Genre</dt><dd>Horreur, exploration, énigmes</dd></div>
-            <div><dt>Vue</dt><dd>Première personne</dd></div>
-            <div><dt>Âge conseillé</dt><dd>12 ans et plus</dd></div>
-            <div><dt>Commandes</dt><dd>Clavier et souris, manette, écran tactile</dd></div>
-            <div><dt>Langue</dt><dd>Français, textes et voix</dd></div>
-            <div><dt>Plateformes</dt><dd>PC Windows et Android, iOS prévu</dd></div>
-          </dl>
-          <h3 class="points-titre">Ce qui vous attend</h3>
-          <ul class="points">
-            <li>Trois chapitres : l'administration abandonnée, les archives et le secteur condamné, puis le laboratoire clandestin.</li>
-            <li>Une lampe torche aux piles comptées, une ambiance sonore et des voix créées pour le jeu.</li>
-            <li>Des énigmes : fusibles, clés, casiers, digicodes et documents à lire de près.</li>
-            <li>Des combats au corps à corps et au pistolet, avec garde, parade et esquive.</li>
-            <li>Trois fins : la Libération, l'Effondrement ou le Nouveau Maître.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pellicule">
-        <img src="images/ea_capture1.jpg" alt="L'atrium de l'institut, plongé dans la pénombre" loading="lazy">
-        <img src="images/ea_capture2.jpg" alt="Le Maître du bâtiment, dernier adversaire du jeu" loading="lazy">
-        <img src="images/ea_capture3.jpg" alt="Une scène fantomatique rejouée par les échos" loading="lazy">
-        <img src="images/ea_capture4.jpg" alt="L'Ombre de l'Atrium dans le secteur condamné" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section class="monde monde-nr" id="naturerush" aria-labelledby="titre-naturerush">
-    <div class="contenu">
-      <div class="monde-grille">
-        <figure class="affiche">
-          <img src="images/nr_affiche.jpg" alt="Affiche de Nature Rush : le gardien de la forêt aux yeux lumineux" loading="lazy">
-          <figcaption>Affiche du jeu, composée à partir d'une image rendue dans le moteur.</figcaption>
-        </figure>
-        <div>
-          <h2 class="titre-jeu" id="titre-naturerush">Nature Rush<small>Arena Escape</small></h2>
-          <p class="devise">Cours. Ramasse. Survis.</p>
-          <video class="bande-annonce" controls preload="none" playsinline poster="images/nr_banniere.jpg">
-            <source src="videos/bande_annonce_nature_rush.mp4" type="video/mp4">
+<p class="legende">Bande-annonce officielle, 2 min 29 s, filmée dans le jeu. Vidéo légère de 32 Mo.</p>
+<div class="recit">
+<p>17 septembre 2019, 3 h 07. Une panne plonge l'Institut Atrium dans le noir. À l'aube, six membres du personnel ont disparu, dont Élise Delorme, ingénieure acousticienne. Un an plus tard, le téléphone de sa petite sœur, Noa, se met à sonner : c'est le numéro d'Élise.</p>
+<p>Vous incarnez Noa. Rétablissez le courant fusible après fusible, fouillez les archives, déchiffrez les codes cachés dans les documents et affrontez les échos qui hantent l'atrium.</p>
+</div>
+<dl class="faits">
+<div><dt>Genre</dt><dd>Horreur, exploration, énigmes</dd></div>
+<div><dt>Vue</dt><dd>Première personne</dd></div>
+<div><dt>Âge conseillé</dt><dd>12 ans et plus</dd></div>
+<div><dt>Commandes</dt><dd>Clavier et souris, manette, écran tactile</dd></div>
+<div><dt>Langue</dt><dd>Français, textes et voix</dd></div>
+<div><dt>Plateformes</dt><dd>PC Windows et Android, iOS prévu</dd></div>
+</dl>
+<h3 class="points-titre">Ce qui vous attend</h3>
+<ul class="points">
+<li>Trois chapitres : l'administration abandonnée, les archives et le secteur condamné, puis le laboratoire clandestin.</li>
+<li>Une lampe torche aux piles comptées, une ambiance sonore et des voix créées pour le jeu.</li>
+<li>Des énigmes : fusibles, clés, casiers, digicodes et documents à lire de près.</li>
+<li>Des combats au corps à corps et au pistolet, avec garde, parade et esquive.</li>
+<li>Trois fins : la Libération, l'Effondrement ou le Nouveau Maître.</li>
+</ul>
+</div>
+</div>
+<div class="pellicule">
+<img alt="L'atrium de l'institut, plongé dans la pénombre" loading="lazy" src="images/ea_capture1.jpg"/>
+<img alt="Le Maître du bâtiment, dernier adversaire du jeu" loading="lazy" src="images/ea_capture2.jpg"/>
+<img alt="Une scène fantomatique rejouée par les échos" loading="lazy" src="images/ea_capture3.jpg"/>
+<img alt="L'Ombre de l'Atrium dans le secteur condamné" loading="lazy" src="images/ea_capture4.jpg"/>
+</div>
+</div>
+</section>
+<section aria-labelledby="titre-naturerush" class="monde monde-nr" id="naturerush">
+<div class="contenu">
+<div class="monde-grille">
+<figure class="affiche">
+<img alt="Affiche de Nature Rush : le gardien de la forêt aux yeux lumineux" loading="lazy" src="images/nr_affiche.jpg"/>
+<figcaption>Affiche du jeu, composée à partir d'une image rendue dans le moteur.</figcaption>
+</figure>
+<div>
+<h2 class="titre-jeu" id="titre-naturerush" translate="no">Nature Rush<small>Arena Escape</small></h2>
+<p class="devise">Cours. Ramasse. Survis.</p>
+<video class="bande-annonce" controls="" playsinline="" poster="images/nr_banniere.jpg" preload="none">
+<source src="videos/bande_annonce_nature_rush.mp4" type="video/mp4"/>
             Votre navigateur ne lit pas cette vidéo.
           </video>
-          <p class="legende">Bande-annonce officielle, 1 min 59 s, filmée dans le jeu. Vidéo légère de 41 Mo.</p>
-          <div class="recit">
-            <p>La forêt s'est réveillée. Pour ouvrir le portail et vous échapper de l'arène, ramassez toutes les orbes bleues avant que le gardien de la forêt ne vous attrape. Quand ses yeux virent au rouge, il vous a vu.</p>
-          </div>
-          <dl class="faits">
-            <div><dt>Genre</dt><dd>Action, plateforme, course</dd></div>
-            <div><dt>Vue</dt><dd>Troisième personne</dd></div>
-            <div><dt>Âge conseillé</dt><dd>7 ans et plus</dd></div>
-            <div><dt>Commandes</dt><dd>Clavier et souris, manette, écran tactile</dd></div>
-            <div><dt>Langue</dt><dd>Français, textes et voix</dd></div>
-            <div><dt>Plateformes</dt><dd>PC Windows et Android, iOS prévu</dd></div>
-          </dl>
-          <h3 class="points-titre">Ce qui vous attend</h3>
-          <ul class="points">
-            <li>Trois mondes : la Forêt Lumineuse, les Ruines de la Jungle et la Vallée de la Tempête, où rôdent deux gardiens.</li>
-            <li>Sprint, double saut et une esquive qui rend intouchable.</li>
-            <li>La Pulsation de la nature étourdit le gardien et révèle les orbes cachées.</li>
-            <li>Une luciole guide vers l'orbe la plus proche, et les orbes dorées rapportent gros.</li>
-            <li>Un sanctuaire vert pour se mettre à l'abri et reprendre son souffle.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="pellicule">
-        <img src="images/nr_capture1.jpg" alt="La Forêt Lumineuse vue du ciel" loading="lazy">
-        <img src="images/nr_capture2.jpg" alt="Le portail violet sous l'orage" loading="lazy">
-        <img src="images/nr_capture3.jpg" alt="La course à travers la forêt" loading="lazy">
-        <img src="images/nr_capture4.jpg" alt="Une plante géante dans les Ruines de la Jungle" loading="lazy">
-      </div>
-    </div>
-  </section>
-
-  <section class="atelier" id="atelier" aria-labelledby="titre-atelier">
-    <div class="contenu">
-      <h2 class="titre-section" id="titre-atelier">Comment je les ai fabriqués</h2>
-      <p class="chapeau">Ces deux jeux sont construits presque entièrement par le code : aucun objet n'a été placé à la main dans l'éditeur. Voici la chaîne de fabrication, de la première texture à la bande-annonce.</p>
-      <ol class="chaine">
-        <li><h3>Générer les ressources</h3><p>Des scripts Python fabriquent bâtiments, décors, textures, sons et voix, puis les importent dans le moteur.</p></li>
-        <li><h3>Construire les niveaux</h3><p>Chaque carte est décrite dans un fichier de données : pièces, objets, fusibles, orbes, points d'apparition. Un script l'assemble.</p></li>
-        <li><h3>Programmer le jeu</h3><p>Joueur, ennemis et leur IA, objets, sauvegardes, chapitres et fins : toute la logique est écrite en C++.</p></li>
-        <li><h3>Dessiner l'interface</h3><p>Menus, HUD, journal, carte, digicode et commandes tactiles, codés en C++ et branchés sur Enhanced Input.</p></li>
-        <li><h3>Tourner et présenter</h3><p>Une caméra scriptée filme les bandes-annonces dans le jeu. Les mêmes images donnent les affiches.</p></li>
-      </ol>
-      <dl class="outils">
-        <dt>Moteur</dt><dd>Unreal Engine 5.7 : éclairage Lumen, ombres virtuelles, navigation de l'IA, UMG, Enhanced Input</dd>
-        <dt>Langages</dt><dd>C++ pour le jeu, Python pour les outils et la génération</dd>
-        <dt>Création</dt><dd>Génération procédurale, conception de niveaux, narration, son et voix</dd>
-        <dt>Image</dt><dd>Étalonnage, affiches et jaquettes, montage des bandes-annonces</dd>
-        <dt>Méthode</dt><dd>Tests automatiques, parties réelles et corrections à partir des retours</dd>
-      </dl>
-    </div>
-  </section>
-
-  <section class="jouer" id="jouer" aria-labelledby="titre-jouer">
-    <div class="contenu">
-      <h2 class="titre-section" id="titre-jouer">Jouer, tester, apprendre</h2>
-      <p class="chapeau">Les deux jeux sont gratuits pendant la phase de test. Votre avis, même très court, m'aide à les améliorer.</p>
-      <table class="tableau-jeux">
-        <caption>Versions de test 1.0</caption>
-        <thead><tr><th scope="col">Jeu</th><th scope="col">PC Windows</th><th scope="col">Android</th><th scope="col">iPhone et iPad</th></tr></thead>
-        <tbody>
-          <tr>
-            <th scope="row">Echoes of the Atrium</th>
-            <td data-plateforme="PC Windows"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/EchoesOfTheAtrium_PC.zip">Télécharger <span>.zip, 460&nbsp;Mo</span></a></td>
-            <td data-plateforme="Android"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/EchoesOfTheAtrium_Android.apk">Télécharger <span>.apk, 180&nbsp;Mo</span></a></td>
-            <td data-plateforme="iPhone et iPad" class="bientot">Prévu</td>
-          </tr>
-          <tr>
-            <th scope="row">Nature Rush : Arena Escape</th>
-            <td data-plateforme="PC Windows"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/NatureRush_PC.zip">Télécharger <span>.zip, 530&nbsp;Mo</span></a></td>
-            <td data-plateforme="Android"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/NatureRush_Android.apk">Télécharger <span>.apk, 250&nbsp;Mo</span></a></td>
-            <td data-plateforme="iPhone et iPad" class="bientot">Prévu</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="note">Sur PC, décompressez le fichier puis lancez le jeu. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis sur « Exécuter quand même » : le jeu n'est pas encore signé numériquement. Configuration conseillée : Windows 10 ou 11 en 64 bits, 8 à 16 Go de mémoire et une carte graphique récente. Sur Android, ouvrez le fichier .apk et autorisez l'installation d'applications inconnues : Android 8 ou plus récent, en 64 bits, 4 Go de mémoire conseillés. C'est une version de test, signée avec la clé de test d'Android.</p>
-      <p class="note">En téléchargeant un jeu, vous acceptez ses <a href="conditions.html">conditions d'utilisation</a>.</p>
-      <div class="ressources">
-        <div>
-          <h3>Pour les testeurs</h3>
-          <p>Installation, commandes et ce qu'il faut observer pendant la partie, puis un formulaire pour donner votre avis en quelques minutes. Il part directement sur mon WhatsApp.</p>
-          <ul class="liste-liens">
-            <li><a href="docs/Guide_Testeurs.pdf"><span class="lien-nom">Guide du testeur</span><span class="lien-type">PDF, 3 pages</span></a></li>
-            <li><a href="avis.html"><span class="lien-nom">Formulaire d'avis</span><span class="lien-type">Page web</span></a></li>
-            <li><a href="docs/Dossier_de_presse.pdf"><span class="lien-nom">Dossier de presse</span><span class="lien-type">PDF, 4 pages</span></a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 id="apprendre">Pour apprendre</h3>
-          <p>Deux cours illustrés, écrits pour être compris par tout le monde, et deux vidéos qui racontent la fabrication de chaque jeu, du premier script au jeu fini.</p>
-          <ul class="liste-liens">
-            <li><a href="cours/echoes.html"><span class="lien-nom">Cours : Echoes of the Atrium</span><span class="lien-type">À lire en ligne</span></a></li>
-            <li><a href="cours/nature-rush.html"><span class="lien-nom">Cours : Nature Rush</span><span class="lien-type">À lire en ligne</span></a></li>
-            <li><span class="lien-attente"><span class="lien-nom">Making-of : Echoes of the Atrium</span><span class="lien-type">Bientôt sur YouTube</span></span></li>
-            <li><span class="lien-attente"><span class="lien-nom">Making-of : Nature Rush</span><span class="lien-type">Bientôt sur YouTube</span></span></li>
-          </ul>
-        </div>
-      </div>
-      <aside class="cafe" id="cafe" aria-labelledby="titre-cafe">
-        <div>
-          <h3 id="titre-cafe">Offrir un café au développeur</h3>
-          <p>Les jeux sont gratuits et les cours se lisent librement en ligne. Si mon travail vous plaît, vous pouvez m'offrir un café par Mobile Money. En remerciement, je vous envoie les deux cours en PDF : 179 pages à garder et à imprimer.</p>
-          <p>Pas les moyens en ce moment ? Demandez-moi les PDF quand même. En échange, dites-moi franchement ce que vous pensez d'un des jeux.</p>
-        </div>
-        <div class="cafe-actions">
-          <p class="cafe-somme">5 000 FC</p>
-          <a class="bouton" href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20Je%20t%27offre%20un%20caf%C3%A9%20de%205%20000%20FC%20et%20j%27aimerais%20recevoir%20les%20deux%20cours%20en%20PDF.%20Comment%20je%20fais%20pour%20te%20l%27envoyer%20%3F">Offrir un café</a>
-          <a class="lien-souligne" href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20J%27aimerais%20recevoir%20les%20deux%20cours%20en%20PDF.%20Je%20n%27ai%20pas%20les%20moyens%20de%20t%27offrir%20un%20caf%C3%A9%20pour%20le%20moment%2C%20mais%20je%20te%20donnerai%20mon%20avis%20sur%20un%20de%20tes%20jeux.">Demander les PDF gratuitement</a>
-        </div>
-      </aside>
-    </div>
-  </section>
-
-  <section class="apropos" id="apropos" aria-labelledby="titre-apropos">
-    <div class="contenu apropos-grille">
-      <figure class="portrait"><img src="images/createur.jpg" alt="Portrait de Gesteph Mputu" loading="lazy"></figure>
-      <div>
-        <h2 class="titre-section" id="titre-apropos">À propos</h2>
-        <p class="intro-bio">Ingénieur en IA, je crée des jeux vidéo avec Unreal Engine, du C++ et du Python.</p>
-        <p>Je décide de l'histoire, des règles, de l'ambiance et du rythme. Des scripts génèrent les ressources et assemblent les niveaux. Ensuite je joue, je teste et je recommence jusqu'à ce que tout tienne debout. Echoes of the Atrium et Nature Rush sont mes deux premiers jeux complets.</p>
-        <p>J'aimerais rejoindre un studio pour continuer à apprendre et à créer : programmation gameplay, outils de production, intelligence artificielle.</p>
-        <div class="contact" aria-label="Contact">
-          <a href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20Je%20viens%20de%20voir%20ton%20portfolio.">WhatsApp</a>
-          <a href="mailto:gestephmputu@gmail.com">E-mail</a>
-        </div>
-      </div>
-    </div>
-  </section>
+<p class="legende">Bande-annonce officielle, 1 min 59 s, filmée dans le jeu. Vidéo légère de 41 Mo.</p>
+<div class="recit">
+<p>La forêt s'est réveillée. Pour ouvrir le portail et vous échapper de l'arène, ramassez toutes les orbes bleues avant que le gardien de la forêt ne vous attrape. Quand ses yeux virent au rouge, il vous a vu.</p>
+</div>
+<dl class="faits">
+<div><dt>Genre</dt><dd>Action, plateforme, course</dd></div>
+<div><dt>Vue</dt><dd>Troisième personne</dd></div>
+<div><dt>Âge conseillé</dt><dd>7 ans et plus</dd></div>
+<div><dt>Commandes</dt><dd>Clavier et souris, manette, écran tactile</dd></div>
+<div><dt>Langue</dt><dd>Français, textes et voix</dd></div>
+<div><dt>Plateformes</dt><dd>PC Windows et Android, iOS prévu</dd></div>
+</dl>
+<h3 class="points-titre">Ce qui vous attend</h3>
+<ul class="points">
+<li>Trois mondes : la Forêt Lumineuse, les Ruines de la Jungle et la Vallée de la Tempête, où rôdent deux gardiens.</li>
+<li>Sprint, double saut et une esquive qui rend intouchable.</li>
+<li>La Pulsation de la nature étourdit le gardien et révèle les orbes cachées.</li>
+<li>Une luciole guide vers l'orbe la plus proche, et les orbes dorées rapportent gros.</li>
+<li>Un sanctuaire vert pour se mettre à l'abri et reprendre son souffle.</li>
+</ul>
+</div>
+</div>
+<div class="pellicule">
+<img alt="La Forêt Lumineuse vue du ciel" loading="lazy" src="images/nr_capture1.jpg"/>
+<img alt="Le portail violet sous l'orage" loading="lazy" src="images/nr_capture2.jpg"/>
+<img alt="La course à travers la forêt" loading="lazy" src="images/nr_capture3.jpg"/>
+<img alt="Une plante géante dans les Ruines de la Jungle" loading="lazy" src="images/nr_capture4.jpg"/>
+</div>
+</div>
+</section>
+<section aria-labelledby="titre-atelier" class="atelier" id="atelier">
+<div class="contenu">
+<h2 class="titre-section" id="titre-atelier">Comment je les ai fabriqués</h2>
+<p class="chapeau">Ces deux jeux sont construits presque entièrement par le code : aucun objet n'a été placé à la main dans l'éditeur. Voici la chaîne de fabrication, de la première texture à la bande-annonce.</p>
+<ol class="chaine">
+<li><h3>Générer les ressources</h3><p>Des scripts Python fabriquent bâtiments, décors, textures, sons et voix, puis les importent dans le moteur.</p></li>
+<li><h3>Construire les niveaux</h3><p>Chaque carte est décrite dans un fichier de données : pièces, objets, fusibles, orbes, points d'apparition. Un script l'assemble.</p></li>
+<li><h3>Programmer le jeu</h3><p>Joueur, ennemis et leur IA, objets, sauvegardes, chapitres et fins : toute la logique est écrite en C++.</p></li>
+<li><h3>Dessiner l'interface</h3><p>Menus, HUD, journal, carte, digicode et commandes tactiles, codés en C++ et branchés sur Enhanced Input.</p></li>
+<li><h3>Tourner et présenter</h3><p>Une caméra scriptée filme les bandes-annonces dans le jeu. Les mêmes images donnent les affiches.</p></li>
+</ol>
+<dl class="outils">
+<dt>Moteur</dt><dd>Unreal Engine 5.7 : éclairage Lumen, ombres virtuelles, navigation de l'IA, UMG, Enhanced Input</dd>
+<dt>Langages</dt><dd>C++ pour le jeu, Python pour les outils et la génération</dd>
+<dt>Création</dt><dd>Génération procédurale, conception de niveaux, narration, son et voix</dd>
+<dt>Image</dt><dd>Étalonnage, affiches et jaquettes, montage des bandes-annonces</dd>
+<dt>Méthode</dt><dd>Tests automatiques, parties réelles et corrections à partir des retours</dd>
+</dl>
+</div>
+</section>
+<section aria-labelledby="titre-jouer" class="jouer" id="jouer">
+<div class="contenu">
+<h2 class="titre-section" id="titre-jouer">Jouer, tester, apprendre</h2>
+<p class="chapeau">Les deux jeux sont gratuits pendant la phase de test. Votre avis, même très court, m'aide à les améliorer.</p>
+<table class="tableau-jeux">
+<caption>Versions de test 1.0</caption>
+<thead><tr><th scope="col">Jeu</th><th scope="col">PC Windows</th><th scope="col">Android</th><th scope="col">iPhone et iPad</th></tr></thead>
+<tbody>
+<tr>
+<th scope="row" translate="no">Echoes of the Atrium</th>
+<td data-plateforme="PC Windows"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/EchoesOfTheAtrium_PC.zip">Télécharger <span>.zip, 460 Mo</span></a></td>
+<td data-plateforme="Android"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/EchoesOfTheAtrium_Android.apk">Télécharger <span>.apk, 180 Mo</span></a></td>
+<td class="bientot" data-plateforme="iPhone et iPad">Prévu</td>
+</tr>
+<tr>
+<th scope="row" translate="no">Nature Rush : Arena Escape</th>
+<td data-plateforme="PC Windows"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/NatureRush_PC.zip">Télécharger <span>.zip, 530 Mo</span></a></td>
+<td data-plateforme="Android"><a class="telecharger" href="https://github.com/NewGes/NewGes.github.io/releases/download/v1.0/NatureRush_Android.apk">Télécharger <span>.apk, 250 Mo</span></a></td>
+<td class="bientot" data-plateforme="iPhone et iPad">Prévu</td>
+</tr>
+</tbody>
+</table>
+<p class="note">Sur PC, décompressez le fichier puis lancez le jeu. Si Windows affiche un avertissement, cliquez sur « Informations complémentaires », puis sur « Exécuter quand même » : le jeu n'est pas encore signé numériquement. Configuration conseillée : Windows 10 ou 11 en 64 bits, 8 à 16 Go de mémoire et une carte graphique récente. Sur Android, ouvrez le fichier .apk et autorisez l'installation d'applications inconnues : Android 8 ou plus récent, en 64 bits, 4 Go de mémoire conseillés. C'est une version de test, signée avec la clé de test d'Android.</p>
+<p class="note">En téléchargeant un jeu, vous acceptez ses <a href="conditions.html">conditions d'utilisation</a>.</p>
+<div class="ressources">
+<div>
+<h3>Pour les testeurs</h3>
+<p>Installation, commandes et ce qu'il faut observer pendant la partie, puis un formulaire pour donner votre avis en quelques minutes. Il part directement sur mon WhatsApp.</p>
+<ul class="liste-liens">
+<li><a href="docs/Guide_Testeurs.pdf"><span class="lien-nom">Guide du testeur</span><span class="lien-type">PDF, 3 pages</span></a></li>
+<li><a href="avis.html"><span class="lien-nom">Formulaire d'avis</span><span class="lien-type">Page web</span></a></li>
+<li><a href="docs/Dossier_de_presse.pdf"><span class="lien-nom">Dossier de presse</span><span class="lien-type">PDF, 4 pages</span></a></li>
+</ul>
+</div>
+<div>
+<h3 id="apprendre">Pour apprendre</h3>
+<p>Deux cours illustrés, écrits pour être compris par tout le monde, et deux vidéos qui racontent la fabrication de chaque jeu, du premier script au jeu fini.</p>
+<ul class="liste-liens">
+<li><a href="cours/echoes.html"><span class="lien-nom">Cours : <span translate="no">Echoes of the Atrium</span></span><span class="lien-type">À lire en ligne</span></a></li>
+<li><a href="cours/nature-rush.html"><span class="lien-nom">Cours : <span translate="no">Nature Rush</span></span><span class="lien-type">À lire en ligne</span></a></li>
+<li><span class="lien-attente"><span class="lien-nom">Making-of : <span translate="no">Echoes of the Atrium</span></span><span class="lien-type">Bientôt sur YouTube</span></span></li>
+<li><span class="lien-attente"><span class="lien-nom">Making-of : <span translate="no">Nature Rush</span></span><span class="lien-type">Bientôt sur YouTube</span></span></li>
+</ul>
+</div>
+</div>
+<aside aria-labelledby="titre-cafe" class="cafe" id="cafe">
+<div>
+<h3 id="titre-cafe">Offrir un café au développeur</h3>
+<p>Les jeux sont gratuits et les cours se lisent librement en ligne. Si mon travail vous plaît, vous pouvez m'offrir un café par Mobile Money. En remerciement, je vous envoie les deux cours en PDF : 179 pages à garder et à imprimer.</p>
+<p>Pas les moyens en ce moment ? Demandez-moi les PDF quand même. En échange, dites-moi franchement ce que vous pensez d'un des jeux.</p>
+</div>
+<div class="cafe-actions">
+<p class="cafe-somme">5 000 FC</p>
+<a class="bouton" href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20Je%20t%27offre%20un%20caf%C3%A9%20de%205%20000%20FC%20et%20j%27aimerais%20recevoir%20les%20deux%20cours%20en%20PDF.%20Comment%20je%20fais%20pour%20te%20l%27envoyer%20%3F">Offrir un café</a>
+<a class="lien-souligne" href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20J%27aimerais%20recevoir%20les%20deux%20cours%20en%20PDF.%20Je%20n%27ai%20pas%20les%20moyens%20de%20t%27offrir%20un%20caf%C3%A9%20pour%20le%20moment%2C%20mais%20je%20te%20donnerai%20mon%20avis%20sur%20un%20de%20tes%20jeux.">Demander les PDF gratuitement</a>
+</div>
+</aside>
+</div>
+</section>
+<section aria-labelledby="titre-apropos" class="apropos" id="apropos">
+<div class="contenu apropos-grille">
+<figure class="portrait"><img alt="Portrait de Gesteph Mputu" loading="lazy" src="images/createur.jpg"/></figure>
+<div>
+<h2 class="titre-section" id="titre-apropos">À propos</h2>
+<p class="intro-bio">Ingénieur en IA, je crée des jeux vidéo avec Unreal Engine, du C++ et du Python.</p>
+<p>Je décide de l'histoire, des règles, de l'ambiance et du rythme. Des scripts génèrent les ressources et assemblent les niveaux. Ensuite je joue, je teste et je recommence jusqu'à ce que tout tienne debout. <span translate="no">Echoes of the Atrium</span> et <span translate="no">Nature Rush</span> sont mes deux premiers jeux complets.</p>
+<p>J'aimerais rejoindre un studio pour continuer à apprendre et à créer : programmation gameplay, outils de production, intelligence artificielle.</p>
+<div aria-label="Contact" class="contact">
+<a href="https://wa.me/243822717275?text=Bonjour%20Gesteph%20%21%20Je%20viens%20de%20voir%20ton%20portfolio.">WhatsApp</a>
+<a href="mailto:gestephmputu@gmail.com">E-mail</a>
+</div>
+</div>
+</div>
+</section>
 </main>
-
 <footer class="pied">
-  <div class="contenu">
-    <span>© 2026 Gesteph Mputu. Projet étudiant, versions de test.</span>
-    <span>Unreal Engine est une marque d'Epic Games, citée ici comme outil. <a href="conditions.html">Conditions d'utilisation</a> <a href="#haut">Haut de page</a></span>
-  </div>
+<div class="contenu">
+<span>© 2026 Gesteph Mputu. Projet étudiant, versions de test.</span>
+<span>Unreal Engine est une marque d'Epic Games, citée ici comme outil. <a href="conditions.html">Conditions d'utilisation</a> <a href="#haut">Haut de page</a></span>
+</div>
 </footer>
-
 <script>
   // Une seule bande-annonce joue à la fois.
   document.querySelectorAll('video').forEach(function (v) {
